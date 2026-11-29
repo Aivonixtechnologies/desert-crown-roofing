@@ -19,6 +19,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # Reuse optimized images from earlier runs; only new or changed images get re-encoded.
+      - uses: actions/cache@v4
+        with:
+          path: .astro-cache
+          key: astro-cache-${{ github.run_id }}
+          restore-keys: astro-cache-
       - uses: withastro/action@v3
         with:
           node-version: 22
