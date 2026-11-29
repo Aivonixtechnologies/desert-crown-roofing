@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://desertcrownroofing.com',
+  site: 'https://desrtcrownroofing.com',
   trailingSlash: 'always',
   // Optimized images are cached here so CI can restore them between deploys.
   cacheDir: './.astro-cache',

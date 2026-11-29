@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://desertcrownroofing.com/sitemap-index.xml
+Sitemap: https://desrtcrownroofing.com/sitemap-index.xml
