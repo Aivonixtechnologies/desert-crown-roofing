@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import InstantEstimate from '../components/react/InstantEstimate';
+import { estimate } from '../data/site';
+import { faqSchema } from '../data/faq';
+import { breadcrumb, webPage } from '../data/schema';
+
+const path = '/roof-cost-calculator/';
+const description = 'Free roof replacement cost calculator for Arizona homes. Pick your roof type, home size and stories to see a ballpark price range in seconds.';
+const faq = [
+  {
+    q: 'How accurate is the roof cost calculator?',
+    a: 'It gives a ballpark range based on typical Arizona pricing per square foot of roof. Your real price depends on roof size, pitch, access, decking repairs and the exact materials, so the written quote after a free inspection is what counts.',
+  },
+  {
+    q: 'How is roof size estimated from home size?',
+    a: 'A sloped roof is larger than the floor below it because of pitch and overhangs, so the calculator multiplies the home’s footprint by about 1.2. For two-story homes it uses the footprint, which is roughly half the floor area.',
+  },
+  {
+    q: 'Why is tile underlayment replacement cheaper than a new tile roof?',
+    a: 'Because your existing tiles are lifted and reused. You pay for new underlayment, flashing and labor, but not for new tile.',
+  },
+];
+---
+<Base
+  title="Roof Replacement Cost Calculator for Arizona | Desert Crown"
+  description={description}
+  schema={[webPage('WebPage', 'Roof replacement cost calculator', path, description), breadcrumb('Roof Cost Calculator', path), faqSchema(faq)]}
+>
+  <PageHero crumb="Roof Cost Calculator" title="Roof cost calculator for Arizona homes" intro="Pick your roof type, home size and number of stories. You'll see a ballpark price range in seconds, with no contact details needed." />
+  <section class="py-16 sm:py-20">
+    <div class="container-x">
+      <InstantEstimate client:visible types={estimate.types} minJob={estimate.minJob} sample={estimate.sample} />
+      <p class="mt-8 text-[17px] text-muted">Want the details behind the numbers? Read our <a href="/blog/roof-replacement-cost-phoenix/" class="font-semibold text-copper-dark underline underline-offset-4">Phoenix roof replacement cost guide</a>.</p>
+    </div>
+  </section>
+  <Faq items={faq} heading="About the calculator" />
+  <CtaBand heading="Turn the estimate into a real quote" />
+</Base>

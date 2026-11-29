@@ -1,0 +1,105 @@
+---
+import ServicePage from '../components/ServicePage.astro';
+import heroImg from '../assets/photos/work/flat-roof-white-coating.jpg';
+import processImg from '../assets/photos/work/flat-roof-new-deck.jpg';
+import { site } from '../data/site';
+
+const faq = [
+  {
+    q: 'How often does a foam roof need to be recoated in Arizona?',
+    a: 'Most spray foam roofs need a new protective coating every 5 to 10 years, depending on the coating type and how much sun the roof gets. The coating protects the foam from UV. Recoating on time is far cheaper than replacing UV-damaged foam.',
+  },
+  {
+    q: 'How long does a foam roof last?',
+    a: 'A spray foam roof that is recoated on schedule can last 25 years or more. Foam that is left uncoated breaks down quickly in Arizona sun.',
+  },
+  {
+    q: 'Why does water pond on my flat roof?',
+    a: 'Ponding usually means the roof has lost its slope, the foam has settled, or the scuppers and drains are partly blocked. Water that sits for more than 48 hours wears out coatings and finds its way through seams. Spray foam lets us build up low spots so water drains again.',
+  },
+  {
+    q: 'Can you put foam over my existing flat roof?',
+    a: 'Often, yes. If the existing roof is dry and firmly attached, foam can go over it, which saves tear-off cost. If there is trapped moisture, the wet areas must be removed first. Our inspection tells you which applies.',
+  },
+  {
+    q: 'Silicone or acrylic coating: which is better?',
+    a: 'Both work in Arizona. Acrylic costs less and reflects heat well. Silicone handles standing water better and holds up longer in strong UV. We recommend based on your roof’s drainage and budget, and your quote shows both.',
+  },
+  {
+    q: 'Do foam roofs help with cooling bills?',
+    a: 'Yes. Spray foam adds insulation across the whole roof deck, and a white reflective coating sends much of the sun’s heat back up. Many Arizona homeowners notice a cooler house in summer.',
+  },
+];
+---
+<ServicePage
+  slug="foam-flat-roofing"
+  name="Foam & Flat Roofs"
+  serviceType="Spray polyurethane foam roofing, roof coatings and flat roof repair"
+  metaTitle="Foam Roofing & Flat Roof Repair in Arizona | Desert Crown"
+  metaDescription="Spray foam roofs, silicone and acrylic recoats, and flat roof repair across Arizona. Fix ponding, stop leaks and cool your home. Free inspection with photos."
+  h1="Foam & Flat Roofing in"
+  intro="Spray foam, recoats and flat roof repairs for Arizona homes and buildings. We fix ponding, seal parapets and scuppers, and protect the foam from the sun."
+  heroImg={heroImg}
+  heroAlt="Flat roof finished with a white reflective coating"
+  formRoof="Foam / flat"
+  formHeading="Get a free flat roof inspection"
+  quick={{
+    q: 'How do you maintain a foam roof in Arizona?',
+    a: 'Keep the protective coating intact. Most foam roofs in Arizona need a recoat every 5 to 10 years, plus a quick check after each monsoon season for blisters, bird damage and cracked coating. Fixing small spots early and recoating on time can keep a foam roof working for 25 years or more.',
+  }}
+  facts={[
+    { k: 'Recoat every', v: '5–10 yrs' },
+    { k: 'Foam life', v: '25+ yrs' },
+    { k: 'Recoat job', v: '1–2 days' },
+  ]}
+  why={{
+    eyebrow: 'Why flat roofs leak',
+    heading: 'Water that sits is water that gets in',
+    paragraphs: [
+      'Many Arizona homes, especially Santa Fe and Pueblo styles, have flat or low-slope roofs behind parapet walls. Water has to travel across the roof to a few scuppers or drains. When it can’t, it ponds.',
+      'Spray foam roofs are popular here because the foam insulates and can be shaped to drain. But foam is not UV-proof. The coating on top is what protects it, and that coating wears thin in the desert sun.',
+      'Most flat roof leaks start at the edges: cracked parapet caps, failed seams at walls, and scuppers that let water in instead of out.',
+    ],
+  }}
+  signs={{
+    heading: 'Signs your flat roof needs attention',
+    items: [
+      'Water still sitting on the roof two days after rain',
+      'Exposed brown or crumbly foam showing through the coating',
+      'Blisters, cracks or bird pecks in the foam',
+      'Stains on ceilings near exterior walls',
+      'Cracked parapet caps or stucco near the roof line',
+      'More than 5 years since the last recoat',
+    ],
+  }}
+  process={{
+    heading: 'How we restore a foam or flat roof',
+    intro: 'Coatings only last when the surface underneath is clean, dry and repaired first.',
+    img: processImg,
+    imgAlt: 'New flat roof deck prepared before the coating goes on',
+    steps: [
+      { t: 'Inspect and moisture check', d: 'We look for wet areas, blisters, ponding and edge damage, and photograph everything.' },
+      { t: 'Clean and repair', d: 'Power-wash, cut out damaged or wet foam, and fill low spots so water drains.' },
+      { t: 'Seal the edges', d: 'Parapets, scuppers, pipes and HVAC curbs are sealed, where most flat roof leaks begin.' },
+      { t: 'Foam or recoat', d: 'New spray foam where needed, then a full reflective coating at the right thickness.' },
+      { t: 'Final check and warranty', d: 'Coating thickness checked, final photos, and your warranty in writing.' },
+    ],
+  }}
+  table={{
+    eyebrow: 'Flat roof options',
+    heading: 'Choose the right system for your flat roof',
+    intro: 'Typical lifespans in Arizona. Your quote shows which options suit your roof and what each costs.',
+    columns: ['System', 'Typical life in Arizona', 'Handles ponding', 'Cost'],
+    rows: [
+      { cells: ['Acrylic recoat', '5–8 years', 'Fair', '$'] },
+      { cells: ['Silicone recoat', '10–15 years', 'Very good', '$$'], pick: true },
+      { cells: ['New spray foam + coating', '25+ years with recoats', 'Very good', '$$$'] },
+      { cells: ['Modified bitumen / rolled roofing', '10–15 years', 'Fair', '$$'] },
+    ],
+  }}
+  roofAge={{ heading: 'When was your foam roof last coated?', type: 'foam' }}
+  faq={faq}
+  faqHeading="Foam and flat roof questions"
+  related={['roof-repair', 'commercial-roofing', 'roof-inspection']}
+  ctaHeading="Stop the ponding before the next monsoon"
+/>

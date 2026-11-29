@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import GroupedFaq from '../components/GroupedFaq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site';
+import { homeFaqGroups, tileFaq, faqSchema, type QA } from '../data/faq';
+import { breadcrumb, webPage } from '../data/schema';
+
+const path = '/faq/';
+const description = 'Answers to the roofing questions Arizona homeowners ask most: roof lifespan in the heat, tile leaks, monsoon damage, insurance, permits, HOAs and warranties.';
+
+const hiring: QA[] = [
+  {
+    q: 'How do I check a roofer’s license in Arizona?',
+    a: `Search the contractor’s name or license number on the Arizona Registrar of Contractors (ROC) website. It shows whether the license is active, its classification, and any complaints. Our license is ${site.roc}.`,
+  },
+  {
+    q: 'What license does a roofer need in Arizona?',
+    a: 'Roofers must hold an Arizona ROC roofing license: R-42 for residential, C-42 for commercial, or CR-42 for both. Desert Crown holds a CR-42 dual license.',
+  },
+  {
+    q: 'How many roofing quotes should I get?',
+    a: 'Two or three written quotes is a good rule. Compare the materials, underlayment, flashing and warranty listed on each, not just the total price.',
+  },
+];
+
+const groups = [...homeFaqGroups, { id: 'tile', label: 'Tile roofs', items: tileFaq }, { id: 'hiring', label: 'Hiring a roofer', items: hiring }];
+const all = groups.flatMap((g) => g.items);
+---
+<Base
+  title="Arizona Roofing FAQ | Desert Crown Roofing"
+  description={description}
+  schema={[webPage('WebPage', 'Arizona roofing FAQ', path, description), breadcrumb('FAQ', path), faqSchema(all)]}
+>
+  <PageHero crumb="FAQ" title="Arizona roofing questions, answered" intro="Straight answers about roofs in the desert, from roof lifespans in the heat to monsoon damage, insurance and permits." />
+  <GroupedFaq groups={groups} heading='Find your answer' />
+  <CtaBand heading="Still have a question? Ask a roofer." />
+</Base>

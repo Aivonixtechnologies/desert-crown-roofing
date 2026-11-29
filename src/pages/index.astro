@@ -1,0 +1,282 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import GroupedFaq from '../components/GroupedFaq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import AreaGrid from '../components/AreaGrid.astro';
+import LeadForm from '../components/react/LeadForm';
+import RoofAgeChecker from '../components/react/RoofAgeChecker';
+import RoofLayers from '../components/react/RoofLayers';
+import heroImg from '../assets/photos/az/ahwatukee-hero.jpg'; // softened copy: much smaller AVIF, same look under the gradient
+import wCoating from '../assets/photos/work/flat-roof-white-coating.jpg';
+import pClay from '../assets/photos/az/clay-tile-rooftop.jpg';
+import pSunset from '../assets/photos/desert-sunset.jpg';
+import pRoofer from '../assets/photos/az/roofer-installing-tile.jpg';
+import pFlat from '../assets/photos/work/flat-roof-white-coating.jpg';
+import pHome from '../assets/photos/az/chandler-aerial.jpg';
+import pCommercial from '../assets/photos/work/coated-roof-solar-racks.jpg';
+import wDeck from '../assets/photos/work/flat-roof-new-deck.jpg';
+import wShingle from '../assets/photos/work/brown-shingle-roof.jpg';
+import wCrew from '../assets/photos/work/crew-on-roof.jpg';
+import wGray from '../assets/photos/work/gray-shingle-roof.jpg';
+import { site, services } from '../data/site';
+import { homeFaq, homeFaqGroups, faqSchema } from '../data/faq';
+import type { Frontmatter } from '../layouts/ArticleLayout.astro';
+import { articleImages, slugOf } from '../data/articleImages';
+
+const posts = Object.values(import.meta.glob<{ frontmatter: Frontmatter; url: string }>('./blog/*.md', { eager: true })).slice(0, 3);
+
+const stats = [
+  { v: `${site.yearsExperience}`, u: 'years', k: 'of hands-on roofing experience: tile, metal, shingle and foam' },
+  { v: `${site.warrantyYears}`, u: 'year', k: 'workmanship warranty, in writing, on every roof' },
+  { v: '1', u: 'hour', k: 'callback during business hours, from a roofer' },
+  { v: '$0', u: '', k: 'for an inspection with a photo report you keep' },
+];
+
+const problems = [
+  { q: 'My ceiling has a stain, but the tiles look fine.', a: 'Usually worn underlayment under the tiles. The tiles can often be reused.', href: '/tile-roof-underlayment-replacement/', img: pClay, alt: 'Clay tile roof' },
+  { q: 'It started leaking in the last monsoon.', a: 'Wind-lifted tiles, failed flashing or a clogged valley. We tarp first, then repair.', href: '/monsoon-storm-damage/', img: pSunset, alt: 'Arizona sky at dusk' },
+  { q: 'My roof is 20+ years old.', a: 'Find out if it needs a repair, an underlayment job or a full replacement.', href: '/roof-replacement/', img: pRoofer, alt: 'Roofer installing concrete roof tiles' },
+  { q: 'Water sits on my flat roof.', a: 'Lost slope or worn coating. Foam rebuilds the slope, then a fresh coat seals it.', href: '/foam-flat-roofing/', img: pFlat, alt: 'Flat roof with white coating' },
+  { q: 'I’m buying or selling a home.', a: 'A written inspection and roof certification that keeps the deal moving.', href: '/roof-inspection/', img: pHome, alt: 'Aerial view of tile-roofed homes in Chandler, Arizona' },
+  { q: 'I manage a business or HOA roof.', a: 'Prioritized reports, phased work and maintenance plans.', href: '/commercial-roofing/', img: pCommercial, alt: 'Coated commercial roof under solar racks' },
+];
+
+const work = [
+  { img: wCoating, alt: 'Flat roof finished with a white reflective coating', cap: 'Flat roof, new reflective coating' },
+  { img: wDeck, alt: 'New flat roof deck before coating', cap: 'New deck, before the coating' },
+  { img: wShingle, alt: 'New architectural shingle roof', cap: 'Shingle roof replacement' },
+  { img: wCrew, alt: 'Roofer working on a shingle roof', cap: 'Our crew on the job' },
+  { img: wGray, alt: 'Gray architectural shingle roof', cap: 'Architectural shingles' },
+];
+
+const steps = [
+  { t: 'Free inspection', d: 'A roofer checks the roof and the attic, and photographs everything.', icon: 'inspect' },
+  { t: 'Photo report', d: 'You see what we saw, with a plain-English summary of what can wait and what can’t.', icon: 'camera' },
+  { t: 'Written quote', d: 'Itemized, with material options side by side. No “sign today” pricing.', icon: 'doc' },
+  { t: 'Build and warranty', d: `Permits handled, clean-up every day, and your ${site.warrantyYears}-year warranty in writing.`, icon: 'shield' },
+];
+---
+<Base
+  title="Roof Replacement & Repair in Arizona | Desert Crown Roofing"
+  description={`Licensed Arizona roofer for tile, metal, shingle and foam roof replacement and repair. ${site.yearsExperience} years of experience, ${site.warrantyYears}-year warranty. Free inspection.`}
+  schema={[faqSchema(homeFaq)]}
+>
+  <!-- HERO: full-bleed Phoenix photo, sized to fit one screen -->
+  <section class="relative isolate overflow-hidden bg-night-deep lg:flex lg:h-[calc(100svh-116px)] lg:min-h-[560px] lg:max-h-[820px] lg:items-center">
+    <Picture src={heroImg} alt="Tile-roofed homes in Ahwatukee, Phoenix, below South Mountain at sunrise" widths={[800, 1280, 1920, 2400]} sizes="100vw" formats={['avif', 'webp']} loading="eager" fetchpriority="high" quality={50} class="absolute inset-0 -z-20 h-full w-full object-cover object-[60%_55%]" />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-night-deep/92 via-night-deep/55 to-transparent"></div>
+    <div class="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-night-deep/60 to-transparent"></div>
+    <div class="container-x grid w-full items-center gap-8 py-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:py-8">
+      <div class="text-white">
+        <p class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-[14.5px] font-medium backdrop-blur">
+          <Icon name="shield" class="h-4 w-4 text-copper-light" />Licensed Arizona roofer · {site.roc}
+        </p>
+        <h1 class="mt-5 text-[clamp(40px,min(5.2vw,8.2vh),72px)] font-bold !text-white">
+          Roof repair &amp; replacement in Arizona, <span class="text-copper-light">without the guesswork.</span>
+        </h1>
+        <p class="mt-5 max-w-[50ch] text-[clamp(17px,2.1vh,19.5px)] leading-relaxed text-white/85">
+          Most Arizona roof leaks start under the tiles, not on them. We find the real cause, show you photos, and fix it right, with a {site.warrantyYears}-year workmanship warranty.
+        </p>
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+          <a href="#inspection" class="btn-primary">Book a free inspection</a>
+          <a href="/roof-cost-calculator/" class="btn-ghost">Price my roof</a>
+        </div>
+        <ul class="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-[15.5px] text-white/85">
+          <li class="flex items-center gap-2"><Icon name="check" class="h-5 w-5 text-copper-light" />{site.yearsExperience} years on roofs</li>
+          <li class="flex items-center gap-2"><Icon name="check" class="h-5 w-5 text-copper-light" />{site.warrantyYears}-year warranty</li>
+          <li class="flex items-center gap-2"><Icon name="check" class="h-5 w-5 text-copper-light" />Free photo report</li>
+        </ul>
+      </div>
+      <div id="inspection" class="scroll-mt-28 lg:justify-self-end">
+        <div class="w-full lg:w-[420px]"><LeadForm client:idle idPrefix="hero" compact /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOF NUMBERS -->
+  <section aria-label="Why homeowners trust us" class="bg-night text-white">
+    <div class="container-x grid grid-cols-2 divide-white/10 lg:grid-cols-4 lg:divide-x">
+      {stats.map((s) => (
+        <div class="py-8 pr-4 lg:px-8 lg:first:pl-0">
+          <p class="font-display text-[56px] font-bold leading-none text-copper-light">{s.v}<span class="ml-1.5 text-[24px] text-white">{s.u}</span></p>
+          <p class="mt-2 max-w-[26ch] text-[15.5px] text-white/75">{s.k}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- PROBLEM SELECTOR: photo cards -->
+  <section class="bg-sand py-20 sm:py-28">
+    <div class="container-x">
+      <div class="grid gap-4 lg:grid-cols-[1fr_auto] lg:items-end">
+        <div>
+          <p class="font-display text-[16px] font-semibold uppercase tracking-[0.16em] text-copper-dark">Start here</p>
+          <h2 class="mt-2 text-[40px] font-bold sm:text-[54px]">What’s going on with your roof?</h2>
+        </div>
+        <p class="max-w-[44ch] text-[18px] text-muted">Pick what you’re seeing. We’ll show you what it usually means and how we fix it.</p>
+      </div>
+      <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {problems.map((p, i) => (
+          <li>
+            <a href={p.href} class="group relative isolate flex h-[340px] flex-col justify-end overflow-hidden rounded-2xl p-7 text-white shadow-lg ring-1 ring-black/5 transition-shadow hover:shadow-2xl">
+              <Picture src={p.img} alt={p.alt} widths={[400, 640]} sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" formats={['avif', 'webp']} quality={50} class="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+              <div class="absolute inset-0 -z-10 bg-gradient-to-t from-night-deep via-night-deep/75 to-night-deep/10 transition-colors group-hover:via-night-deep/85"></div>
+              <span class="absolute left-7 top-7 flex h-11 w-11 items-center justify-center rounded-full bg-copper-dark font-display text-[18px] font-bold tabular-nums shadow-md">0{i + 1}</span>
+              <span class="block font-display text-[27px] font-bold leading-[1.1]">{p.q}</span>
+              <span class="mt-3 block text-[16px] leading-snug text-white/80">{p.a}</span>
+              <span class="mt-5 inline-flex items-center gap-2 font-display text-[17px] font-semibold text-copper-light">
+                See how we fix it <Icon name="arrow" class="h-5 w-5 transition-transform group-hover:translate-x-1.5" />
+              </span>
+              <span class="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-copper transition-transform duration-300 group-hover:scale-x-100"></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- SIGNATURE: ROOF LAYERS -->
+  <section class="border-y border-line bg-white py-20 sm:py-28">
+    <div class="container-x">
+      <div class="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
+        <h2 class="text-[40px] font-bold sm:text-[52px]">Why Arizona tile roofs leak when the tiles look perfect</h2>
+        <p class="lede">A tile roof is four layers. The one that fails first is the one you can’t see from the street. Tap a layer.</p>
+      </div>
+      <div class="mt-12"><RoofLayers client:visible /></div>
+      <a href="/tile-roof-underlayment-replacement/" class="mt-10 inline-flex items-center gap-2 font-display text-[20px] font-semibold text-copper-dark">How we replace underlayment and keep your tiles <Icon name="arrow" class="h-5 w-5" /></a>
+    </div>
+  </section>
+
+  <!-- OUR WORK -->
+  <section class="bg-night-deep py-20 text-white sm:py-24">
+    <div class="container-x">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <h2 class="text-[40px] font-bold !text-white sm:text-[52px]">Work from our crew</h2>
+        <p class="max-w-[46ch] text-[17px] text-white/70">Real job photos, not stock. Tile and metal projects are being added.</p>
+      </div>
+      <div class="mt-10 grid auto-rows-[220px] grid-cols-2 gap-3 md:grid-cols-4 md:auto-rows-[240px]">
+        {work.map((w, i) => (
+          <figure class={`group relative overflow-hidden rounded-xl ${i === 0 ? 'col-span-2 row-span-2' : ''}`}>
+            <Picture src={w.img} alt={w.alt} widths={i === 0 ? [700, 1200] : [400, 700]} sizes={i === 0 ? '(min-width: 768px) 50vw, 100vw' : '(min-width: 768px) 25vw, 50vw'} formats={['avif', 'webp']} class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-4 pb-3 pt-10 text-[15px] font-medium">{w.cap}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES: editorial list -->
+  <section id="services" class="scroll-mt-24 py-20 sm:py-28">
+    <div class="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+      <div class="lg:sticky lg:top-32 lg:h-fit">
+        <h2 class="text-[40px] font-bold sm:text-[52px]">Every roof Arizona homes are built with</h2>
+        <p class="lede mt-5">One crew for tile, metal, shingle and foam, from a single cracked tile to a full replacement.</p>
+        <a href="/free-inspection/" class="btn-primary mt-8">Book a free inspection</a>
+      </div>
+      <ul class="border-t border-line">
+        {services.map((s) => (
+          <li class="border-b border-line">
+            <a href={`/${s.slug}/`} class="group grid grid-cols-[44px_1fr_auto] items-center gap-5 py-6">
+              <span class="flex h-11 w-11 items-center justify-center rounded-full bg-sand text-copper-dark transition-colors group-hover:bg-copper-dark group-hover:text-white"><Icon name={s.icon} class="h-5 w-5" /></span>
+              <span>
+                <span class="block font-display text-[26px] font-bold leading-tight text-night">{s.title}</span>
+                <span class="mt-1 block text-[16px] text-muted">{s.short}</span>
+              </span>
+              <Icon name="arrow" class="h-6 w-6 text-copper-dark transition-transform group-hover:translate-x-1" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- PROCESS: original layout and card size; sand section, navy cards, copper last card -->
+  <section id="process" class="scroll-mt-24 bg-sand py-20 sm:py-24">
+    <div class="container-x">
+      <h2 class="text-[40px] font-bold sm:text-[52px]">How a job goes with us</h2>
+      <ol class="mt-12 grid gap-px overflow-hidden rounded-2xl bg-night-deep md:grid-cols-2 lg:grid-cols-4">
+        {steps.map((s, i) => {
+          const last = i === steps.length - 1;
+          return (
+            <li class={`p-8 ${last ? 'bg-copper-dark' : 'bg-night-soft'}`}>
+              <span class={`font-display text-[64px] font-bold leading-none ${last ? 'text-white/45' : 'text-copper-light'}`}>{i + 1}</span>
+              <h3 class="mt-3 text-[26px] font-bold !text-white">{s.t}</h3>
+              <p class={`mt-2 text-[16px] ${last ? 'text-white/90' : 'text-white/70'}`}>{s.d}</p>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section id="roof-age" class="scroll-mt-24 py-20 sm:py-24">
+    <div class="container-x">
+      <div class="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
+        <div>
+          <h2 class="text-[40px] font-bold sm:text-[52px]">How much life is left in your roof?</h2>
+          <p class="lede mt-4">Pick your roof type and the year it went on. You’ll see where it stands against typical Arizona lifespans.</p>
+        </div>
+        <a href="/roof-cost-calculator/" class="inline-flex items-center gap-2 rounded-full bg-sand px-5 py-3 font-display text-[18px] font-semibold text-night hover:bg-sand-deep"><Icon name="card" class="h-5 w-5 text-copper-dark" />Want a price? Try the cost calculator</a>
+      </div>
+      <div class="mt-10"><RoofAgeChecker client:visible /></div>
+    </div>
+  </section>
+
+  <!-- AREAS -->
+  <section id="areas" class="scroll-mt-24 border-y border-line bg-sand py-20 sm:py-24">
+    <div class="container-x">
+      <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <h2 class="text-[40px] font-bold sm:text-[52px]">Roofing across the Valley of the Sun</h2>
+        <a href="/service-areas/" class="inline-flex items-center gap-2 font-display text-[19px] font-semibold text-copper-dark">All service areas <Icon name="arrow" class="h-5 w-5" /></a>
+      </div>
+      <div class="mt-10"><AreaGrid /></div>
+    </div>
+  </section>
+
+  <!-- GUIDES -->
+  <section class="py-20 sm:py-24">
+    <div class="container-x">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <h2 class="text-[40px] font-bold sm:text-[52px]">Read before you spend a dollar</h2>
+        <a href="/blog/" class="inline-flex items-center gap-2 font-display text-[19px] font-semibold text-copper-dark">All roofing guides <Icon name="arrow" class="h-5 w-5" /></a>
+      </div>
+      <ul class="mt-10 grid gap-6 md:grid-cols-3">
+        {posts.map((p) => {
+          const im = articleImages[slugOf(p.url)];
+          return (
+            <li>
+              <a href={`${p.url}/`.replace(/\/+$/, '/')} class="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-line transition-all hover:-translate-y-1 hover:shadow-xl">
+                {im && <Picture src={im.src} alt={im.alt} widths={[400, 700]} sizes="(min-width: 768px) 33vw, 100vw" formats={['avif', 'webp']} class="aspect-[16/10] w-full object-cover" />}
+                <span class="flex flex-1 flex-col p-6">
+                  {im && <span class="font-display text-[14px] font-semibold uppercase tracking-[0.12em] text-copper-dark">{im.tag}</span>}
+                  <span class="mt-1 font-display text-[24px] font-bold leading-tight text-night group-hover:text-copper-dark">{p.frontmatter.title}</span>
+                  <span class="mt-3 flex-1 text-[15.5px] text-muted">{p.frontmatter.description}</span>
+                  <span class="mt-4 inline-flex items-center gap-1.5 font-display text-[17px] font-semibold text-copper-dark">Read the guide <Icon name="arrow" class="h-4 w-4" /></span>
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <!-- FINANCING (compact) -->
+  <section id="financing" class="scroll-mt-24 pb-20">
+    <div class="container-x">
+      <div class="flex flex-col items-start justify-between gap-6 rounded-2xl bg-night p-8 text-white sm:p-10 lg:flex-row lg:items-center">
+        <div>
+          <h2 class="text-[32px] font-bold !text-white sm:text-[38px]">{site.financingLive ? 'Monthly payments for your new roof' : 'Ask about payment options'}</h2>
+          <p class="mt-2 max-w-[60ch] text-[17px] text-white/75">{site.financingLive ? 'Qualified homeowners can spread the cost into monthly payments.' : 'Payment plans are being set up. Insurance claims and underlayment-only jobs can also lower the cost.'}</p>
+        </div>
+        <a href="/financing/" class="btn-primary">Ways to pay for a roof</a>
+      </div>
+    </div>
+  </section>
+
+  <GroupedFaq groups={homeFaqGroups} />
+  <CtaBand />
+</Base>

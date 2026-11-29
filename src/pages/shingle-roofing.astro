@@ -1,0 +1,101 @@
+---
+import ServicePage from '../components/ServicePage.astro';
+import heroImg from '../assets/photos/work/gray-shingle-roof.jpg';
+import processImg from '../assets/photos/work/brown-shingle-roof.jpg';
+import { site } from '../data/site';
+
+const faq = [
+  {
+    q: 'How long do asphalt shingles last in Arizona?',
+    a: 'Most architectural shingles last about 18 to 22 years in Arizona, shorter than the rating on the package. Intense UV and roof temperatures above 160°F dry out the asphalt and wear away the protective granules faster than in cooler states.',
+  },
+  {
+    q: 'Are shingles a good roof for Arizona heat?',
+    a: 'Shingles are a solid, lower-cost choice when you pick a product rated for high heat and high wind, install it over a high-temperature underlayment, and make sure the attic is properly ventilated. Lighter cool-roof colors reflect more sun and help keep the attic cooler.',
+  },
+  {
+    q: 'Can you install new shingles over my old ones?',
+    a: 'We do not recommend it. A second layer adds weight, traps heat and hides damaged decking. We tear off to the deck, replace any bad wood, and start fresh so the new roof reaches its full lifespan.',
+  },
+  {
+    q: 'Can missing shingles be repaired after a monsoon?',
+    a: 'Usually, yes. If the rest of the roof is in good shape, we replace the missing or creased shingles and reseal the area. If the shingles are old and brittle, we will tell you honestly whether a repair will hold.',
+  },
+  {
+    q: 'What warranty do I get on a shingle roof?',
+    a: `You get our ${site.warrantyYears}-year workmanship warranty plus the shingle manufacturer’s warranty, registered in your name.`,
+  },
+];
+---
+<ServicePage
+  slug="shingle-roofing"
+  name="Shingle Roofing"
+  serviceType="Asphalt shingle roof replacement and repair"
+  metaTitle="Shingle Roof Replacement in Arizona | Desert Crown Roofing"
+  metaDescription={`Architectural shingle roofs rated for Arizona heat and monsoon wind. Tear-off, new underlayment and ventilation, ${site.warrantyYears}-year workmanship warranty. Free inspection.`}
+  h1="Shingle Roof Replacement in"
+  intro="Architectural shingles rated for high heat and monsoon wind, installed over new high-temperature underlayment with the attic ventilation an Arizona roof needs."
+  heroImg={heroImg}
+  heroAlt="Gray architectural shingle roof installed by our crew"
+  formRoof="Shingle"
+  formHeading="Get a free shingle roof inspection"
+  quick={{
+    q: 'How long does a shingle roof last in Arizona?',
+    a: 'An architectural shingle roof typically lasts 18 to 22 years in Arizona, compared with 25 to 30 years in milder climates. Heat, UV and poor attic ventilation shorten it most. A heat-rated shingle, a high-temperature underlayment and balanced ventilation help a new shingle roof reach the top of that range.',
+  }}
+  facts={[
+    { k: 'Typical job', v: '1–3 days' },
+    { k: 'Life in AZ', v: '18–22 yrs' },
+    { k: 'Warranty', v: `${site.warrantyYears} yrs` },
+  ]}
+  why={{
+    eyebrow: 'Why shingles fail early here',
+    heading: 'The sun does the damage. The monsoon finds it.',
+    paragraphs: [
+      'Asphalt shingles are held together by oils and protected by a layer of granules. Arizona sun bakes out the oils and loosens the granules year after year, so the shingle turns brittle and starts to curl.',
+      'A hot, poorly vented attic makes it worse by cooking the shingles from underneath. That is why two homes with the same shingle can see very different lifespans.',
+      'Once shingles are brittle, monsoon wind can crease or tear them off, and the next rain goes straight to the underlayment.',
+    ],
+  }}
+  signs={{
+    heading: 'Signs your shingles are wearing out',
+    items: [
+      'Curling, cupping or cracked shingles',
+      'Granules piling up in gutters or at downspouts',
+      'Bare or shiny patches where granules are gone',
+      'Missing or creased shingles after a storm',
+      'Very hot attic or rising cooling bills',
+      'Roof is 15 or more years old',
+    ],
+  }}
+  process={{
+    heading: 'How we install a shingle roof',
+    intro: 'Most shingle roofs are finished in one to three days, with a full clean-up at the end of each day.',
+    img: processImg,
+    imgAlt: 'Finished architectural shingle roof with a vent boot and clean shingle lines',
+    steps: [
+      { t: 'Inspect and quote', d: 'We check the roof, decking and attic ventilation and give you a written quote with shingle options.' },
+      { t: 'Tear off to the deck', d: 'Old shingles and underlayment are removed, and any soft decking is replaced and photographed.' },
+      { t: 'Underlayment and flashing', d: 'High-temperature underlayment, new drip edge, valley metal and pipe flashings.' },
+      { t: 'Shingles and ventilation', d: 'Heat- and wind-rated shingles go on with balanced intake and exhaust ventilation for a cooler attic.' },
+      { t: 'Clean-up and warranty', d: `Magnetic nail sweep, final photos, a walk-through, and your ${site.warrantyYears}-year warranty in writing.` },
+    ],
+  }}
+  table={{
+    eyebrow: 'Shingle options',
+    heading: 'Pick the shingle that fits your home',
+    intro: 'Typical lifespans in Arizona. Your quote prices each option so you can compare.',
+    columns: ['Shingle', 'Typical life in Arizona', 'Wind rating', 'Cost'],
+    rows: [
+      { cells: ['3-tab shingle', '12–15 years', 'Basic', '$'] },
+      { cells: ['Architectural shingle', '18–22 years', 'High', '$$'], pick: true },
+      { cells: ['Cool-roof architectural', '18–22 years, cooler attic', 'High', '$$'] },
+      { cells: ['Designer / premium shingle', '20–25 years', 'Very high', '$$$'] },
+    ],
+  }}
+  roofAge={{ heading: 'How old is your shingle roof?', type: 'shingle' }}
+  faq={faq}
+  faqHeading="Shingle roofing questions"
+  related={['roof-replacement', 'roof-repair', 'monsoon-storm-damage']}
+  ctaHeading="A shingle roof built for desert sun"
+/>

@@ -1,0 +1,26 @@
+---
+interface Props { items: { q: string; a: string }[]; heading?: string; eyebrow?: string; id?: string }
+const { items, heading = 'Questions Arizona homeowners ask us', eyebrow = 'FAQ', id = 'faq' } = Astro.props;
+---
+<section id={id} class="scroll-mt-24 bg-white py-20 sm:py-24">
+  <div class="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+    <div>
+      <p class="eyebrow">{eyebrow}</p>
+      <h2 class="h-section mt-3">{heading}</h2>
+      <p class="lede mt-5">Straight answers about roofs in the desert. Don't see your question? Call us and talk to a roofer, not a call center.</p>
+    </div>
+    <div class="divide-y divide-line border-y border-line">
+      {items.map((it, i) => (
+        <details class="group py-1" open={i === 0}>
+          <summary class="flex cursor-pointer list-none items-start justify-between gap-6 py-5 font-display text-[22px] font-semibold leading-snug text-night [&::-webkit-details-marker]:hidden">
+            {it.q}
+            <span class="mt-1 flex h-7 w-7 flex-none items-center justify-center rounded-full border border-line text-copper-dark transition-transform group-open:rotate-45" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+            </span>
+          </summary>
+          <p class="max-w-[68ch] pb-6 text-[17px] text-muted">{it.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

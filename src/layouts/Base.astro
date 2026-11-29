@@ -1,0 +1,104 @@
+---
+import '@fontsource/barlow/400.css';
+import '@fontsource/barlow/500.css';
+import '@fontsource/barlow/600.css';
+import '@fontsource/barlow-condensed/600.css';
+import '@fontsource/barlow-condensed/700.css';
+import '../styles/global.css';
+import fontHead from '@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2?url';
+import fontBody from '@fontsource/barlow/files/barlow-latin-400-normal.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileBar from '../components/MobileBar.astro';
+import { site, areas } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  schema?: Record<string, unknown>[];
+  noindex?: boolean; // for pages without real content yet (reviews, projects)
+  image?: string; // absolute URL of the share image; defaults to the brand card
+}
+const { title, description, schema = [], noindex = false, image } = Astro.props;
+const ogImage = image ?? `${site.url}/og-default.jpg`;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'RoofingContractor',
+  '@id': `${site.url}/#business`,
+  name: site.name,
+  legalName: site.legalName,
+  url: site.url + '/',
+  telephone: site.phone,
+  email: site.email,
+  logo: `${site.url}/favicon.svg`,
+  image: `${site.url}/og-default.jpg`,
+  description: `Licensed Arizona roofing contractor (${site.roc}) with ${site.yearsExperience} years of roofing experience: tile, metal, shingle, foam and flat roof replacement, tile underlayment replacement, repairs, inspections and storm damage.`,
+  areaServed: [{ '@type': 'State', name: 'Arizona' }, ...areas.flatMap((a) => a.cities.map((c) => ({ '@type': 'City', name: `${c}, AZ` })))],
+  openingHours: 'Mo-Sa 07:00-18:00',
+  hasCredential: { '@type': 'EducationalOccupationalCredential', credentialCategory: 'license', name: `Arizona Registrar of Contractors ${site.roc}`, recognizedBy: { '@type': 'GovernmentOrganization', name: 'Arizona Registrar of Contractors' } },
+  ...(site.social.length ? { sameAs: site.social.map((s) => s.href) } : {}),
+  knowsAbout: ['Roof replacement', 'Tile roof replacement', 'Metal roofing', 'Tile roof underlayment', 'Spray foam roofing', 'Shingle roofing', 'Commercial roofing', 'Monsoon storm damage'],
+};
+const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site.url}/#website`, url: site.url + '/', name: site.name, publisher: { '@id': `${site.url}/#business` } };
+const graph = [business, website, ...schema];
+---
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="preload" href={fontHead} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fontBody} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#17223A" />
+    {site.isMockup ? <meta name="robots" content="noindex, nofollow" /> : noindex && <meta name="robots" content="noindex, follow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Desert Crown Roofing: roof replacement and repair in Arizona" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(graph)} />
+    {site.ga4Id && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${site.ga4Id}`}></script>
+        <script is:inline define:vars={{ id: site.ga4Id }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', id);
+          // Forward custom events pushed by the site (generate_lead, phone_click) to GA4.
+          const push = dataLayer.push.bind(dataLayer);
+          dataLayer.push = (...items) => { items.forEach((o) => { if (o && o.event && !Array.isArray(o) && typeof o === 'object' && !('0' in o)) { const { event, ...p } = o; gtag('event', event, p); } }); return push(...items); };
+        </script>
+      </>
+    )}
+    <script is:inline>
+      // Track phone taps with the page they came from (PDF: calls + which page they came from).
+      document.addEventListener('click', (e) => {
+        const a = e.target instanceof Element && e.target.closest('a[href^="tel:"]');
+        if (a) (window.dataLayer = window.dataLayer || []).push({ event: 'phone_click', page: location.pathname });
+      });
+    </script>
+  </head>
+  <body class="pb-[68px] lg:pb-0">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded focus:bg-white focus:px-4 focus:py-2">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <MobileBar />
+  </body>
+</html>

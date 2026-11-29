@@ -1,0 +1,104 @@
+---
+import ServicePage from '../components/ServicePage.astro';
+import heroImg from '../assets/photos/broken-roof-tiles.jpg';
+import processImg from '../assets/photos/work/roof-vent-repair.jpg';
+import { site } from '../data/site';
+
+const faq = [
+  {
+    q: 'Can you repair my roof instead of replacing it?',
+    a: 'Often, yes. Most leaks come from one area: a valley, a pipe flashing, a cracked tile or a worn spot on a flat roof. If the rest of the roof is sound, a repair is the right call and we will tell you so.',
+  },
+  {
+    q: 'How do you find where a roof leak is coming from?',
+    a: 'Water usually travels before it shows on the ceiling. We trace it from the stain back through the attic and up to the roof, checking valleys, flashings, vents and underlayment along the way, and photograph the source.',
+  },
+  {
+    q: 'How much does a roof repair cost?',
+    a: 'Small repairs like a few cracked tiles or a pipe flashing cost far less than larger ones like rebuilding a valley or a section of underlayment. You get a written price before any work starts.',
+  },
+  {
+    q: 'Do you replace cracked or broken roof tiles?',
+    a: 'Yes. We replace cracked tiles with matching ones and check the underlayment underneath, since a broken tile is often a sign of other wear in that area.',
+  },
+  {
+    q: 'Is a roof leak an emergency?',
+    a: 'An active leak during a storm should be dealt with right away to protect ceilings, insulation and electrical. Call us and we will tarp or temporarily seal the area, then schedule the permanent repair.',
+  },
+  {
+    q: 'Do roof repairs come with a warranty?',
+    a: 'Yes. Every repair includes a written workmanship warranty, and we tell you up front how long it covers based on the condition of the roof around it.',
+  },
+];
+---
+<ServicePage
+  slug="roof-repair"
+  name="Roof Repair"
+  serviceType="Roof leak repair for tile, shingle, metal and flat roofs"
+  metaTitle="Roof Repair & Leak Repair in Arizona | Desert Crown Roofing"
+  metaDescription={`Roof leak repair across Arizona: cracked tiles, flashing, valleys and flat roofs. We find the real source and fix it. ${site.roc}. Free inspection with photos.`}
+  h1="Roof Repair & Leak Repair in"
+  intro="Cracked tiles, worn flashing, leaking valleys and flat roof seams. We trace the leak to its real source, show you photos, and fix it right the first time."
+  heroImg={heroImg}
+  heroAlt="Broken clay roof tiles"
+  formRoof="Not sure"
+  formHeading="Get a free roof leak inspection"
+  quick={{
+    q: 'What causes most roof leaks in Arizona?',
+    a: 'Most Arizona roof leaks come from worn underlayment under tile roofs, failed flashing around pipes, chimneys and walls, clogged or cracked valleys, and cracked coatings or seams on flat roofs. The leak usually shows up during the first heavy monsoon rain. A good repair fixes the source, not just the stain.',
+  }}
+  facts={[
+    { k: 'Most repairs', v: '1 day' },
+    { k: 'Leak source', v: 'Photos' },
+    { k: 'Experience', v: `${site.yearsExperience} yrs` },
+  ]}
+  why={{
+    eyebrow: 'Where leaks really start',
+    heading: 'The stain on your ceiling is rarely where the leak is',
+    paragraphs: [
+      'Water runs along the underlayment, the decking and the rafters before it drips through. A stain in the hallway can start at a valley ten feet away.',
+      'In Arizona the usual culprits are worn underlayment under tile, pipe flashings that crack in the heat, valleys clogged with debris, and flat roof edges where parapet walls meet the roof.',
+      'Patching the spot you can see often fails at the next storm. We trace the water back to where it gets in and repair that.',
+    ],
+  }}
+  signs={{
+    heading: 'Signs you need a roof repair',
+    items: [
+      'Water stains or bubbling paint on ceilings or walls',
+      'Drips in the attic or damp insulation',
+      'Cracked, slipped or missing tiles or shingles',
+      'Rusted or lifted flashing around pipes and walls',
+      'Debris-packed valleys or overflowing gutters',
+      'Cracks or blisters on a flat roof',
+    ],
+  }}
+  process={{
+    heading: 'How we fix a leak for good',
+    intro: 'Find it, prove it with photos, fix it, and test it.',
+    img: processImg,
+    imgAlt: 'Roof vent flashed and sealed into a shingle roof',
+    steps: [
+      { t: 'Trace the leak', d: 'From the stain, through the attic, to the roof. We find where water actually gets in.' },
+      { t: 'Show you the source', d: 'Photos of the problem and a written price before any work starts.' },
+      { t: 'Repair the right layer', d: 'Underlayment, flashing, valley metal, tiles, shingles or coating, whatever failed.' },
+      { t: 'Test and clean up', d: 'Water-test where practical, clean up, and send you after photos.' },
+    ],
+  }}
+  table={{
+    eyebrow: 'Common repairs',
+    heading: 'Typical Arizona roof repairs',
+    intro: 'A guide to common repairs and their relative cost. Your written quote gives the exact price.',
+    columns: ['Repair', 'Usually needed when', 'Typical time', 'Cost'],
+    rows: [
+      { cells: ['Cracked tile replacement', 'A few tiles broken or slipped', 'A few hours', '$'] },
+      { cells: ['Pipe or vent flashing', 'Leak near a pipe or roof vent', 'A few hours', '$'] },
+      { cells: ['Valley rebuild', 'Leak along a roof valley', '1 day', '$$'], pick: true },
+      { cells: ['Section underlayment repair', 'Leak under tiles in one area', '1–2 days', '$$'] },
+      { cells: ['Flat roof seam and parapet repair', 'Leak near exterior walls', '1 day', '$$'] },
+    ],
+  }}
+  faq={faq}
+  faqHeading="Roof repair questions"
+  related={['tile-roof-underlayment-replacement', 'monsoon-storm-damage', 'roof-replacement']}
+  ctaHeading="Find the leak. Fix the leak. Done."
+/>

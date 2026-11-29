@@ -1,0 +1,15 @@
+# dependencies and build output
+node_modules/
+dist/
+.astro/
+
+# secrets (lead alert keys live in Cloudflare env vars, never in git)
+.env
+.env.*
+.dev.vars
+.wrangler/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,224 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import LeadForm from '../components/react/LeadForm';
+import RoofAgeChecker from '../components/react/RoofAgeChecker';
+import tilesImg from '../assets/photos/az/clay-tile-rooftop.jpg';
+import tileHome from '../assets/photos/tile-roof-home.jpg';
+import { site, services } from '../data/site';
+import { tileFaq, faqSchema } from '../data/faq';
+
+const url = `${site.url}/tile-roof-underlayment-replacement/`;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Tile Roof Underlayment Replacement',
+    serviceType: 'Tile roof underlayment replacement (lift and relay)',
+    provider: { '@id': `${site.url}/#business` },
+    areaServed: { '@type': 'State', name: 'Arizona' },
+    url,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Tile Underlayment Replacement', item: url },
+    ],
+  },
+  faqSchema(tileFaq),
+];
+
+const facts = [
+  { k: 'Typical job', v: '3–5 days' },
+  { k: 'Your tiles', v: 'Reused' },
+  { k: 'Felt life in AZ', v: '15–20 yrs' },
+];
+
+const signs = [
+  'Ceiling stains or leaks during monsoon storms',
+  'Damp or stained insulation in the attic',
+  'Cracked, slipped or missing tiles',
+  'Daylight visible through the roof deck from the attic',
+  'Roof is 15 or more years old and never re-laid',
+  'Granules or black felt pieces in the gutters',
+];
+
+const steps = [
+  { t: 'Lift and stack', d: 'We remove your tiles by hand and stack them on the roof, so they stay safe and close by.' },
+  { t: 'Inspect the deck', d: 'With the roof open, we check every sheet of decking and replace any that are soft or water-damaged. You get photos.' },
+  { t: 'New underlayment and flashing', d: 'High-temperature underlayment goes down, along with new valley metal, pipe flashings and drip edge.' },
+  { t: 'Battens and reset tiles', d: 'We install new battens where needed, reset your tiles, and replace broken ones with matching tiles.' },
+  { t: 'Clean up and walk-through', d: 'Magnetic sweep, debris hauled away, final photos, and a walk-through with you before we call it done.' },
+];
+
+const options = [
+  { name: 'Double 30-lb felt', life: '15–20 years', heat: 'Good', cost: '$' },
+  { name: 'High-temp synthetic', life: '25–30+ years', heat: 'Very good', cost: '$$', pick: true },
+  { name: 'Self-adhered membrane', life: '30+ years', heat: 'Excellent', cost: '$$$' },
+];
+---
+<Base
+  title="Tile Roof Underlayment Replacement in Arizona | Desert Crown"
+  description="Leaking tile roof? We lift your tiles, install new high-temperature underlayment and flashing, and reset the same tiles. Free inspection across Arizona."
+  schema={schema}
+>
+  <!-- HERO -->
+  <section class="relative isolate overflow-hidden bg-night-deep lg:flex lg:h-[calc(100svh-116px)] lg:min-h-[560px] lg:max-h-[780px] lg:items-center">
+    <Picture src={tilesImg} alt="Clay tile roof on an Arizona home" widths={[800, 1280, 1920, 2400]} sizes="100vw" formats={['avif', 'webp']} loading="eager" fetchpriority="high" quality={60} class="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_60%]" />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-night-deep/92 via-night-deep/60 to-night-deep/5"></div>
+    <div class="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-night-deep/60 to-transparent"></div>
+    <div class="container-x grid w-full items-center gap-8 py-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:py-8">
+      <div class="text-white">
+        <nav aria-label="Breadcrumb" class="text-[14.5px] text-white/70">
+          <ol class="flex items-center gap-2">
+            <li><a href="/" class="hover:text-white">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="/#services" class="hover:text-white">Services</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="text-white">Tile Underlayment</li>
+          </ol>
+        </nav>
+        <h1 class="mt-5 text-[clamp(40px,min(5vw,8vh),68px)] font-bold !text-white">
+          Tile Roof Underlayment Replacement in <span class="text-copper-light">Arizona</span>
+        </h1>
+        <p class="mt-5 max-w-[54ch] text-[clamp(17px,2.1vh,19.5px)] leading-relaxed text-white/85">
+          Your tiles can last 50 years. The underlayment beneath them usually gives out after 15 to 20 Arizona summers. We lift your tiles, rebuild the waterproof layer, and set the same tiles back in place.
+        </p>
+        <dl class="mt-7 grid max-w-lg grid-cols-3 divide-x divide-white/20 overflow-hidden rounded-xl border border-white/20 bg-night-deep/40 backdrop-blur">
+          {facts.map((f) => (
+            <div class="px-4 py-3.5">
+              <dt class="text-[13px] uppercase tracking-[0.1em] text-white/65">{f.k}</dt>
+              <dd class="mt-1 font-display text-[24px] font-bold leading-none text-copper-light sm:text-[26px]">{f.v}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <div id="inspection" class="scroll-mt-28 lg:justify-self-end">
+        <div class="w-full lg:w-[420px]"><LeadForm client:idle idPrefix="tile" heading="Get a free tile roof inspection" compact /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY IT LEAKS -->
+  <section class="py-20 sm:py-24">
+    <div class="container-x grid gap-14 lg:grid-cols-2">
+      <div>
+        <p class="eyebrow">Why tile roofs leak</p>
+        <h2 class="h-section mt-3">The tile is the armor. The underlayment keeps you dry.</h2>
+        <div class="mt-6 space-y-5 text-[17.5px] text-muted">
+          <p>On most Arizona homes, concrete or clay tiles sit on top of a layer of felt underlayment. The tiles block sun and most of the rain. Water that gets past them, and some always does, runs down the underlayment and out at the eaves.</p>
+          <p>Arizona heat bakes that felt year after year. It dries out, turns brittle and cracks, usually around valleys, pipes and walls first. Then the next monsoon storm finds the gap and your ceiling shows the stain.</p>
+          <p>Replacing broken tiles does not fix that. Replacing the underlayment does, and your existing tiles go right back on.</p>
+        </div>
+      </div>
+      <div class="rounded-2xl bg-sand p-8 sm:p-10">
+        <h3 class="text-[28px] font-bold">Signs your underlayment is failing</h3>
+        <ul class="mt-6 space-y-4">
+          {signs.map((s) => (
+            <li class="flex gap-3 text-[17px] text-ink">
+              <span class="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-copper-dark text-white"><Icon name="check" class="h-4 w-4" /></span>
+              {s}
+            </li>
+          ))}
+        </ul>
+        <a href="#roof-age" class="mt-8 inline-flex items-center gap-2 font-display text-[19px] font-semibold text-copper-dark">Check your roof's age <Icon name="arrow" class="h-5 w-5" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="bg-night py-20 text-white sm:py-24">
+    <div class="container-x grid gap-14 lg:grid-cols-[0.85fr_1.15fr]">
+      <div>
+        <p class="eyebrow !text-copper-light">Our process</p>
+        <h2 class="h-section mt-3 !text-white">How a lift-and-relay is done right</h2>
+        <p class="mt-5 max-w-[46ch] text-[18px] text-white/75">We only open as much roof as we can close the same day. Your home is never left exposed overnight or during a storm.</p>
+        <Picture src={tileHome} alt="Home with a concrete tile roof" widths={[500, 800]} sizes="(min-width: 1024px) 480px, 100vw" formats={['avif', 'webp']} class="mt-10 hidden aspect-[4/3] w-full rounded-xl object-cover lg:block" />
+      </div>
+      <ol class="space-y-0">
+        {steps.map((s, i) => (
+          <li class="grid grid-cols-[56px_1fr] gap-5 border-b border-white/10 py-7 first:pt-0 last:border-0">
+            <span class="flex h-14 w-14 items-center justify-center rounded-full border-2 border-copper font-display text-[24px] font-bold text-copper-light tabular-nums">{i + 1}</span>
+            <div>
+              <h3 class="text-[26px] font-bold !text-white">{s.t}</h3>
+              <p class="mt-2 text-[16.5px] text-white/75">{s.d}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- OPTIONS TABLE -->
+  <section class="py-20 sm:py-24">
+    <div class="container-x">
+      <div class="max-w-3xl">
+        <p class="eyebrow">Underlayment options</p>
+        <h2 class="h-section mt-3">Choose the layer that protects your home</h2>
+        <p class="lede mt-5">Your quote shows each option with its price, so you decide with real numbers. Lifespans are typical for Arizona tile roofs.</p>
+      </div>
+      <div class="mt-10 overflow-x-auto rounded-xl ring-1 ring-line">
+        <table class="w-full min-w-[640px] border-collapse text-left">
+          <thead class="bg-sand">
+            <tr class="font-display text-[15px] font-semibold uppercase tracking-[0.12em] text-muted">
+              <th class="px-6 py-4">Underlayment</th><th class="px-6 py-4">Typical life in Arizona</th><th class="px-6 py-4">Heat resistance</th><th class="px-6 py-4">Cost</th>
+            </tr>
+          </thead>
+          <tbody>
+            {options.map((o) => (
+              <tr class={`border-t border-line ${o.pick ? 'bg-copper/5' : ''}`}>
+                <td class="px-6 py-5">
+                  <span class="font-display text-[22px] font-bold text-night">{o.name}</span>
+                  {o.pick && <span class="ml-3 rounded-full bg-copper-dark px-2.5 py-1 align-middle font-display text-[13px] font-semibold uppercase tracking-[0.1em] text-white">Most chosen</span>}
+                </td>
+                <td class="px-6 py-5 text-[17px] tabular-nums">{o.life}</td>
+                <td class="px-6 py-5 text-[17px]">{o.heat}</td>
+                <td class="px-6 py-5 font-display text-[22px] font-bold text-copper-dark">{o.cost}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROOF AGE CHECKER -->
+  <section id="roof-age" class="scroll-mt-24 bg-sand py-20 sm:py-24">
+    <div class="container-x">
+      <div class="max-w-3xl">
+        <p class="eyebrow">Free tool</p>
+        <h2 class="h-section mt-3">Is your underlayment near the end?</h2>
+      </div>
+      <div class="mt-10"><RoofAgeChecker client:visible /></div>
+    </div>
+  </section>
+
+  <Faq items={tileFaq} heading="Tile underlayment questions" />
+
+  <!-- RELATED -->
+  <section class="border-t border-line bg-white pb-20">
+    <div class="container-x pt-16">
+      <h2 class="text-[30px] font-bold">Related services</h2>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-3">
+        {services.filter((s) => ['roof-replacement', 'roof-repair', 'roof-inspection'].includes(s.slug)).map((s) => (
+          <li>
+            <a href={`/${s.slug}/`} class="flex h-full items-start gap-4 rounded-xl p-5 ring-1 ring-line transition-colors hover:bg-sand">
+              <span class="flex h-11 w-11 flex-none items-center justify-center rounded-lg bg-night text-copper-light"><Icon name={s.icon} class="h-5 w-5" /></span>
+              <div>
+                <p class="font-display text-[21px] font-bold text-night">{s.title}</p>
+                <p class="mt-1 text-[15px] text-muted">{s.short}</p>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand heading="Stop the leak at the layer that causes it" />
+</Base>

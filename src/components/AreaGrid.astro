@@ -1,0 +1,25 @@
+---
+// Service-area cities grouped by region. A city links to its page once that page is built (cityPages in site.ts).
+import Icon from './Icon.astro';
+import { areas, cityHref } from '../data/site';
+---
+<div class="grid gap-6 md:grid-cols-3">
+  {areas.map((a) => (
+    <div class="rounded-xl bg-white p-7 ring-1 ring-line">
+      <h3 class="text-[24px] font-bold">{a.region}</h3>
+      <ul class="mt-4 flex flex-wrap gap-2">
+        {a.cities.map((c) => {
+          const href = cityHref(c);
+          const cls = 'flex items-center gap-1.5 rounded-full bg-sand px-3.5 py-1.5 text-[15.5px] font-medium text-night';
+          return (
+            <li>
+              {href
+                ? <a href={href} class={`${cls} transition-colors hover:bg-sand-deep`}><Icon name="pin" class="h-4 w-4 text-copper-dark" />{c}</a>
+                : <span class={cls}><Icon name="pin" class="h-4 w-4 text-copper-dark" />{c}</span>}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  ))}
+</div>

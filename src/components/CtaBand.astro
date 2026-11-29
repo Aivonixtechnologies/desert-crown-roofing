@@ -1,0 +1,25 @@
+---
+import { Picture } from 'astro:assets';
+import sunset from '../assets/photos/desert-sunset.jpg';
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+interface Props { heading?: string; text?: string }
+const {
+  heading = 'Know exactly what your roof needs',
+  text = 'Free inspection, a photo report you can keep, and a written quote. No pressure and no surprise add-ons.',
+} = Astro.props;
+---
+<section class="relative isolate overflow-hidden bg-night-deep">
+  <Picture src={sunset} alt="" widths={[800, 1400, 2000]} sizes="100vw" formats={['avif', 'webp']} class="absolute inset-0 -z-10 h-full w-full object-cover object-[50%_75%] opacity-55" />
+  <div class="absolute inset-0 -z-10 bg-gradient-to-r from-night-deep via-night-deep/85 to-night-deep/30"></div>
+  <div class="container-x flex flex-col items-start gap-8 py-20 sm:py-24 lg:flex-row lg:items-center lg:justify-between">
+    <div class="max-w-2xl">
+      <h2 class="text-[40px] font-bold text-white sm:text-[52px]">{heading}</h2>
+      <p class="mt-4 text-[19px] text-white/80">{text}</p>
+    </div>
+    <div class="flex flex-col gap-3 sm:flex-row">
+      <a href="/free-inspection/" class="btn-primary">Book Free Inspection</a>
+      <a href={site.phoneHref} class="btn-ghost"><Icon name="phone" class="h-5 w-5" />{site.phone}</a>
+    </div>
+  </div>
+</section>

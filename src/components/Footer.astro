@@ -1,0 +1,52 @@
+---
+import Logo from './Logo.astro';
+import { site, services } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="bg-night-deep text-white/75">
+  <div class="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+    <div class="max-w-sm">
+      <Logo tone="light" />
+      <p class="mt-5 text-[15.5px] leading-relaxed">
+        Desert Crown Roofing is a licensed Arizona roofing contractor. We replace, repair and inspect tile, metal, shingle and foam roofs for homeowners and businesses, with roofs built for desert heat and monsoon season. {site.yearsExperience} years of roofing experience and a {site.warrantyYears}-year workmanship warranty on every roof.
+      </p>
+      <p class="mt-4 font-display text-[16px] font-semibold tracking-[0.06em] text-copper-light">{site.roc} · Licensed, bonded &amp; insured</p>
+    </div>
+    <div>
+      <h2 class="font-display text-[17px] font-semibold uppercase tracking-[0.14em] text-white">Services</h2>
+      <ul class="mt-4 space-y-2 text-[15.5px]">
+        {services.map((s) => (
+          <li><a href={`/${s.slug}/`} class="hover:text-white">{s.title}</a></li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h2 class="font-display text-[17px] font-semibold uppercase tracking-[0.14em] text-white">Company</h2>
+      <ul class="mt-4 space-y-2 text-[15.5px]">
+        <li><a href="/about/" class="hover:text-white">About us</a></li>
+        <li><a href="/service-areas/" class="hover:text-white">Service areas</a></li>
+        <li><a href="/warranty/" class="hover:text-white">Warranty</a></li>
+        <li><a href="/financing/" class="hover:text-white">Financing</a></li>
+        <li><a href="/faq/" class="hover:text-white">FAQ</a></li>
+        <li><a href="/blog/" class="hover:text-white">Roofing guides</a></li>
+        <li><a href="/roof-cost-calculator/" class="hover:text-white">Roof cost calculator</a></li>
+        <li><a href="/free-inspection/" class="hover:text-white">Free inspection</a></li>
+        <li><a href="https://azroc.gov/" class="hover:text-white" rel="noopener">Verify a license (AZ ROC)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="font-display text-[17px] font-semibold uppercase tracking-[0.14em] text-white">Contact</h2>
+      <ul class="mt-4 space-y-2 text-[15.5px]">
+        <li><a href={site.phoneHref} class="font-display text-[22px] font-bold text-white">{site.phone}</a></li>
+        <li><a href={`mailto:${site.email}`} class="hover:text-white">{site.email}</a></li>
+        <li>{site.hours}</li>
+        <li>Serving homeowners across Arizona</li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="container-x flex flex-col gap-2 py-6 text-[13px] text-white/55 md:flex-row md:justify-between">
+      <p>© {year} {site.legalName}. All rights reserved. · <a href="/privacy/" class="hover:text-white">Privacy</a> · <a href="/terms/" class="hover:text-white">Terms</a></p>
+    </div>
+  </div>
+</footer>

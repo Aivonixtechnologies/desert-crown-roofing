@@ -1,0 +1,44 @@
+---
+// Hero for core pages. With `image`: full-width photo shown clearly behind the text.
+// Without: a light sand hero (FAQ, calculator, legal pages).
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icon from './Icon.astro';
+interface Props { crumb: string; title: string; intro: string; image?: ImageMetadata; imageAlt?: string; imagePos?: string; kicker?: string }
+const { crumb, title, intro, image, imageAlt = '', imagePos = 'object-center', kicker } = Astro.props;
+---
+{image ? (
+  <section class="relative isolate overflow-hidden bg-night-deep text-white">
+    <Picture src={image} alt={imageAlt} widths={[800, 1280, 1920, 2400]} sizes="100vw" formats={['avif', 'webp']} loading="eager" fetchpriority="high" quality={60} class={`absolute inset-0 -z-20 h-full w-full object-cover ${imagePos}`} />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-night-deep/92 via-night-deep/65 to-night-deep/15"></div>
+    <div class="container-x py-14 sm:py-20 lg:py-24">
+      <nav aria-label="Breadcrumb" class="text-[14.5px] text-white/70">
+        <ol class="flex items-center gap-2">
+          <li><a href="/" class="hover:text-white">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="text-white">{crumb}</li>
+        </ol>
+      </nav>
+      {kicker && <p class="mt-6 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-[14.5px] font-medium backdrop-blur"><Icon name="shield" class="h-4 w-4 text-copper-light" />{kicker}</p>}
+      <h1 class="mt-5 max-w-4xl text-[44px] font-bold !text-white sm:text-[60px]">{title}</h1>
+      <p class="mt-5 max-w-[58ch] text-[19px] leading-relaxed text-white/85">{intro}</p>
+      <slot />
+    </div>
+  </section>
+) : (
+  <section class="border-b border-line bg-sand">
+    <div class="container-x pb-14 pt-10 sm:pb-16 lg:pt-14">
+      <nav aria-label="Breadcrumb" class="text-[14.5px] text-muted">
+        <ol class="flex items-center gap-2">
+          <li><a href="/" class="hover:text-night">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="text-night">{crumb}</li>
+        </ol>
+      </nav>
+      {kicker && <p class="mt-6 font-display text-[16px] font-semibold uppercase tracking-[0.16em] text-copper-dark">{kicker}</p>}
+      <h1 class="mt-4 max-w-4xl text-[44px] font-bold sm:text-[60px]">{title}</h1>
+      <p class="mt-5 max-w-[60ch] text-[19px] leading-relaxed text-ink/80">{intro}</p>
+      <slot />
+    </div>
+  </section>
+)}

@@ -1,0 +1,99 @@
+---
+import ServicePage from '../components/ServicePage.astro';
+import heroImg from '../assets/photos/work/coated-roof-solar-racks.jpg';
+import processImg from '../assets/photos/work/coated-roof-walkway.jpg';
+import { site } from '../data/site';
+
+const faq = [
+  {
+    q: 'Are you licensed for commercial roofing in Arizona?',
+    a: `Yes. ${site.name} holds an Arizona CR-42 dual roofing license (${site.roc}), which covers both commercial and residential roofing work.`,
+  },
+  {
+    q: 'What commercial roof systems do you work on?',
+    a: 'Spray foam, silicone and acrylic coatings, modified bitumen, and tile, metal and shingle roofs on commercial buildings and HOA communities.',
+  },
+  {
+    q: 'Do you offer roof maintenance plans?',
+    a: 'Yes. A maintenance plan includes scheduled inspections, typically before and after monsoon season, with a photo report and small repairs handled before they turn into leaks.',
+  },
+  {
+    q: 'Can you work on an HOA community with many buildings?',
+    a: 'Yes. We can inspect every building, give the board a prioritized report, and schedule repairs or replacements in phases to fit the budget.',
+  },
+  {
+    q: 'Is a roof coating a good alternative to a full replacement?',
+    a: 'If the existing roof is dry and sound, a coating can add years of life for much less than a replacement and with little disruption to the business. If there is wet insulation or widespread damage, replacement is the better choice. Our inspection tells you which.',
+  },
+];
+---
+<ServicePage
+  slug="commercial-roofing"
+  name="Commercial Roofing"
+  serviceType="Commercial and HOA roofing: coatings, foam, repairs and maintenance"
+  metaTitle="Commercial & HOA Roofing in Arizona | Desert Crown Roofing"
+  metaDescription={`Commercial and HOA roofing across Arizona: foam, coatings, repairs and maintenance plans. CR-42 dual licensed, ${site.roc}. Free roof assessment.`}
+  h1="Commercial & HOA Roofing in"
+  intro="Flat roof coatings, spray foam, repairs and maintenance plans for businesses, property managers and HOA communities. Work scheduled around your tenants and operations."
+  heroImg={heroImg}
+  heroAlt="Coated commercial flat roof under solar panel racks"
+  formRoof="Foam / flat"
+  formHeading="Request a free roof assessment"
+  quick={{
+    q: 'What roof is best for a commercial building in Arizona?',
+    a: 'For most flat commercial roofs in Arizona, spray foam with a silicone or acrylic coating is a strong choice: it insulates, reflects heat, and can be recoated instead of replaced. Where the existing roof is still sound, a coating alone can extend its life. The right answer depends on the roof’s condition, drainage and budget.',
+  }}
+  facts={[
+    { k: 'License', v: 'CR-42' },
+    { k: 'Plans', v: 'Maintenance' },
+    { k: 'Experience', v: `${site.yearsExperience} yrs` },
+  ]}
+  why={{
+    eyebrow: 'Commercial roofs in the desert',
+    heading: 'Big flat roofs take the most sun',
+    paragraphs: [
+      'Commercial and HOA roofs are mostly flat or low-slope, with large areas exposed to direct sun all day. Coatings wear thin, seams open up, and HVAC units and penetrations create dozens of places for water to get in.',
+      'A leak in a commercial building means damaged inventory, disrupted tenants and higher repair costs. Regular inspections catch problems before that.',
+      'Reflective roof coatings also help with cooling costs, which matter most on large buildings in Arizona summers.',
+    ],
+  }}
+  signs={{
+    heading: 'Signs your commercial roof needs work',
+    items: [
+      'Ponding water after storms',
+      'Ceiling tile stains or tenant leak reports',
+      'Worn, chalky or cracked roof coating',
+      'Open seams or damage around HVAC units',
+      'Rising cooling costs',
+      'No inspection in the past 12 months',
+    ],
+  }}
+  process={{
+    heading: 'How we handle commercial projects',
+    intro: 'Clear reports for owners and boards, and work planned around your operations.',
+    img: processImg,
+    imgAlt: 'White roof coating sealed around solar rack supports on a commercial roof',
+    steps: [
+      { t: 'Roof assessment', d: 'Full inspection with photos, core samples where needed, and a moisture check.' },
+      { t: 'Prioritized report', d: 'What needs fixing now, what can be planned, and options with costs for each.' },
+      { t: 'Scheduled work', d: 'Work planned around tenants, business hours and HOA rules.' },
+      { t: 'Maintenance plan', d: 'Scheduled inspections and small repairs to keep the roof under warranty and leak-free.' },
+    ],
+  }}
+  table={{
+    eyebrow: 'Commercial systems',
+    heading: 'Commercial roof options for Arizona',
+    intro: 'Typical lifespans in Arizona. Your assessment shows which options fit your building.',
+    columns: ['System', 'Typical life in Arizona', 'Best for', 'Cost'],
+    rows: [
+      { cells: ['Acrylic coating', '5–8 years', 'Sound roofs with good drainage', '$'] },
+      { cells: ['Silicone coating', '10–15 years', 'Roofs with some ponding', '$$'], pick: true },
+      { cells: ['Spray foam + coating', '25+ years with recoats', 'Insulation and new slope', '$$$'] },
+      { cells: ['Modified bitumen', '10–15 years', 'Low-slope repairs and sections', '$$'] },
+    ],
+  }}
+  faq={faq}
+  faqHeading="Commercial roofing questions"
+  related={['foam-flat-roofing', 'roof-inspection', 'roof-repair']}
+  ctaHeading="Protect the building and the business inside it"
+/>

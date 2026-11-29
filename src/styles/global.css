@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+/* Desert Crown brand tokens */
+@theme {
+  --color-night: #17223A;
+  --color-night-soft: #22304D;
+  --color-night-deep: #0F1729;
+  --color-copper: #C9692C;
+  --color-copper-dark: #A34E1B;
+  --color-copper-light: #F0B27F;
+  --color-sand: #F6F2EB;
+  --color-sand-deep: #EBE3D6;
+  --color-ink: #1D2433;
+  --color-muted: #5B6170;
+  --color-line: #E2DBCF;
+  --color-success: #2F7D4F;
+  --color-warn: #B7791F;
+  --color-alert: #B4412C;
+
+  --font-display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --font-sans: "Barlow", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white text-ink font-sans antialiased; font-size: 17px; line-height: 1.6; }
+  h1, h2, h3 { @apply font-display text-night; text-wrap: balance; line-height: 1.05; }
+  :focus-visible { outline: 3px solid var(--color-copper); outline-offset: 3px; border-radius: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+}
+
+@utility container-x { @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8; }
+@utility eyebrow { @apply font-display text-[15px] font-semibold uppercase tracking-[0.14em] text-copper-dark; }
+@utility h-section { @apply text-[38px] font-bold sm:text-[48px]; }
+@utility lede { @apply text-[19px] text-muted max-w-[62ch]; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-6 py-3.5 font-display text-[19px] font-semibold tracking-[0.02em] transition-colors; }
+@utility btn-primary { @apply btn bg-copper-dark text-white hover:bg-[#8A4216]; }
+@utility btn-ghost { @apply btn border-2 border-white/70 text-white hover:bg-white hover:text-night; }
+@utility btn-dark { @apply btn bg-night text-white hover:bg-night-soft; }
+
+/* Long-form article body (blog posts written in Markdown). */
+.article { font-size: 18px; line-height: 1.75; color: var(--color-ink); }
+.article > * + * { margin-top: 1.1em; }
+.article h2 { font-family: var(--font-display, inherit); font-size: 34px; line-height: 1.15; font-weight: 700; color: var(--color-night); margin-top: 1.8em; }
+.article h3 { font-size: 24px; line-height: 1.25; font-weight: 700; color: var(--color-night); margin-top: 1.5em; }
+.article ul, .article ol { padding-left: 1.4em; }
+.article ul { list-style: disc; }
+.article ol { list-style: decimal; }
+.article li + li { margin-top: 0.4em; }
+.article li::marker { color: var(--color-copper-dark); }
+.article a { color: var(--color-copper-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.article strong { color: var(--color-night); }
+.article table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.5; border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 1px var(--color-line); }
+@media (max-width: 640px) { .article table { display: block; overflow-x: auto; } }
+.article thead th { background: var(--color-night) !important; color: #fff !important; }
+.article th, .article td { border-top: 1px solid var(--color-line); padding: 12px 14px; text-align: left; vertical-align: top; }
+.article thead th { background: var(--color-sand); font-weight: 600; color: var(--color-night); border-top: 0; }
+.article blockquote { border-left: 4px solid var(--color-copper); background: var(--color-sand); padding: 16px 20px; border-radius: 0 8px 8px 0; color: var(--color-ink); }
+.article li:has(> input[type="checkbox"]) { list-style: none; margin-left: -1.4em; }
+.article li > input[type="checkbox"] { accent-color: var(--color-copper-dark); margin-right: 0.5em; transform: translateY(1px); }

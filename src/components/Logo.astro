@@ -1,0 +1,18 @@
+---
+// Desert Crown mark: a three-peak crown whose centre peak is a roof gable, set against a desert sun.
+interface Props { tone?: 'light' | 'dark'; class?: string; showTag?: boolean }
+const { tone = 'dark', class: cls = '', showTag = true } = Astro.props;
+const fg = tone === 'light' ? '#FFFFFF' : '#17223A';
+---
+<span class={`inline-flex items-center gap-2.5 ${cls}`}>
+  <svg viewBox="0 0 48 40" class="h-10 w-12 flex-none" aria-hidden="true">
+    <circle cx="24" cy="15" r="9" fill="#C9692C" />
+    <path d="M4 33 L8.5 15.5 L16 24 L24 9 L32 24 L39.5 15.5 L44 33 Z" fill={fg} />
+    <path d="M18.5 33 V27.5 L24 23 L29.5 27.5 V33 Z" fill="#C9692C" />
+    <rect x="4" y="35" width="40" height="3" rx="1" fill={fg} />
+  </svg>
+  <span class="flex flex-col whitespace-nowrap leading-none">
+    <span class="font-display text-[23px] font-bold tracking-[0.06em]" style={`color:${fg}`}>DESERT CROWN</span>
+    {showTag && <span class={`mt-1 font-display text-[12.5px] font-semibold tracking-[0.32em] ${tone === 'light' ? 'text-copper-light' : 'text-copper-dark'}`}>ROOFING · ARIZONA</span>}
+  </span>
+</span>

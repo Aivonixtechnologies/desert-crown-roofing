@@ -1,0 +1,22 @@
+---
+// noindex until real Google reviews are connected (also excluded from sitemap in astro.config.mjs).
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+---
+<Base
+  title="Customer Reviews | Desert Crown Roofing"
+  description="Read Google reviews from Desert Crown Roofing customers across Arizona. Real reviews from real homeowners, shown automatically from our Google Business Profile."
+  noindex
+>
+  <PageHero crumb="Reviews" title="What our customers say" intro="Real reviews from our Google Business Profile. We never show sample, edited or paid reviews." />
+  <section class="py-20 sm:py-24">
+    <div class="container-x">
+      <div class="rounded-2xl border-2 border-dashed border-line px-6 py-16 text-center">
+        <p class="font-display text-[28px] font-bold text-night">Google reviews will appear here</p>
+        <p class="mx-auto mt-3 max-w-[48ch] text-[17px] text-muted">Once our Google Business Profile is live, our rating and newest reviews update here automatically.</p>
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

@@ -1,0 +1,87 @@
+---
+import ServicePage from '../components/ServicePage.astro';
+import heroImg from '../assets/photos/desert-sunset.jpg';
+import processImg from '../assets/photos/broken-roof-tiles.jpg';
+import { site } from '../data/site';
+
+const faq = [
+  {
+    q: 'When is monsoon season in Arizona?',
+    a: 'Arizona’s monsoon season officially runs from June 15 to September 30. Storms bring strong downburst winds, dust storms, heavy rain and sometimes hail, often in short, intense bursts.',
+  },
+  {
+    q: 'Does homeowners insurance cover monsoon roof damage?',
+    a: 'Many policies cover sudden damage from wind, hail or falling debris. Most do not cover wear and tear or damage caused by an old roof. Every policy is different, so check yours. We document the damage with photos and measurements and can meet your adjuster on site.',
+  },
+  {
+    q: 'What should I do right after a storm damages my roof?',
+    a: 'If water is coming in, move valuables, catch the water and call us to tarp or temporarily seal the roof. Take photos of any damage you can see safely from the ground. Do not climb onto a wet or damaged roof.',
+  },
+  {
+    q: 'How do I know if my roof has storm damage?',
+    a: 'Look for tiles or shingles in the yard, lifted or missing pieces, dented gutters or vents, and new ceiling stains. Much storm damage is only visible up close, so a free inspection after a big storm is worth it.',
+  },
+  {
+    q: 'Do you help with the insurance claim?',
+    a: 'Yes. We provide a written report with photos and measurements, meet your adjuster to point out the damage, and give an itemized repair estimate. The claim decision is always made by your insurer.',
+  },
+];
+---
+<ServicePage
+  slug="monsoon-storm-damage"
+  name="Monsoon & Storm Damage"
+  serviceType="Storm damage roof repair, emergency tarping and insurance claim documentation"
+  metaTitle="Monsoon & Storm Roof Damage Repair in Arizona | Desert Crown"
+  metaDescription="Monsoon wind, rain and hail damage repair across Arizona. Emergency tarping, photo documentation and help with your insurance claim. Free storm inspection."
+  h1="Monsoon & Storm Damage Repair in"
+  intro="Wind-lifted tiles, torn shingles and new leaks after a storm. We secure your roof, document the damage for your insurer, and make the permanent repair."
+  heroImg={heroImg}
+  heroAlt="Arizona desert sky at sunset"
+  formRoof="Not sure"
+  formHeading="Get a free storm damage inspection"
+  quick={{
+    q: 'What should you do if a monsoon damages your roof?',
+    a: 'Protect the inside of your home first, then photograph any damage you can see safely from the ground and call a licensed roofer to tarp or seal the roof. Report the damage to your insurer quickly. A roofer’s photo report and measurements help your adjuster see damage that is hard to spot from the ground.',
+  }}
+  facts={[
+    { k: 'Monsoon', v: 'Jun 15–Sep 30' },
+    { k: 'Report', v: 'Photos' },
+    { k: 'Adjuster', v: 'We meet' },
+  ]}
+  why={{
+    eyebrow: 'How monsoons damage roofs',
+    heading: 'Short storms, serious damage',
+    paragraphs: [
+      'Monsoon downbursts can bring wind strong enough to lift tiles and tear shingles that have been baked brittle by the summer heat. Hail, though less common, cracks tiles and bruises shingles.',
+      'The rain comes hard and sideways, pushing water past flashings and into valleys that handle normal rain just fine.',
+      'Damage is often hidden. A tile can crack or shift without falling, leaving a gap that leaks in the next storm.',
+    ],
+  }}
+  signs={{
+    heading: 'Signs of storm damage',
+    items: [
+      'Tiles, shingles or pieces of them in the yard',
+      'Lifted, slipped or missing tiles or shingles',
+      'Dented gutters, vents or metal flashing',
+      'New water stains after a storm',
+      'Debris or a fallen branch on the roof',
+      'Neighbors filing roof claims after the same storm',
+    ],
+  }}
+  process={{
+    heading: 'From storm to repaired roof',
+    intro: 'Secure the home first, then document, then repair.',
+    img: processImg,
+    imgAlt: 'Broken clay roof tiles',
+    steps: [
+      { t: 'Secure the roof', d: 'Tarp or temporarily seal the damaged area to stop more water getting in.' },
+      { t: 'Document the damage', d: 'Photos, measurements and a written report you can send to your insurer.' },
+      { t: 'Meet the adjuster', d: 'We walk the roof with your adjuster and point out the damage.' },
+      { t: 'Permanent repair', d: 'Repair or replacement once you have approval, with a written warranty.' },
+    ],
+  }}
+  faq={faq}
+  faqHeading="Storm damage questions"
+  related={['roof-repair', 'roof-inspection', 'roof-replacement']}
+  ctaHeading="Storm hit your roof? Get it checked."
+/>

@@ -1,0 +1,104 @@
+---
+import ServicePage from '../components/ServicePage.astro';
+// Our crew's standing seam metal job photos.
+import heroImg from '../assets/photos/work/metal-standing-seam-roof.jpg';
+import processImg from '../assets/photos/work/metal-ridge-detail.jpg';
+import { site } from '../data/site';
+
+const faq = [
+  {
+    q: 'How long does a metal roof last in Arizona?',
+    a: 'A standing seam metal roof typically lasts 40 to 60 years in Arizona, and stone-coated steel about 40 to 50 years. Exposed-fastener panels can last decades too, but their screws and washers need checking every few years because the sun breaks down the rubber washers.',
+  },
+  {
+    q: 'Does a metal roof make a house hotter in Arizona?',
+    a: 'No. A light or cool-rated metal roof reflects much of the sun’s heat instead of soaking it up, so the attic stays cooler than under a dark shingle roof. Metal also sheds heat quickly once the sun goes down.',
+  },
+  {
+    q: 'Is a metal roof loud during monsoon rain?',
+    a: 'Not when it is installed over a solid roof deck with underlayment, which is how we install residential metal roofs. Most homeowners hear about the same rain noise as with a shingle or tile roof.',
+  },
+  {
+    q: 'How much does a metal roof cost compared with shingle or tile?',
+    a: 'Metal costs more upfront than shingle and is often in a similar range to a new tile roof, but it can last two to three times longer than shingles in Arizona heat. Your free inspection gives you a written quote, and the roof cost calculator gives a quick ballpark range.',
+  },
+  {
+    q: 'Can you put a metal roof over my old shingles?',
+    a: 'We do not recommend it. We tear off to the deck so we can replace any soft wood, install a new high-temperature underlayment and flash every edge and opening properly. That is what lets the new metal roof reach its full lifespan.',
+  },
+  {
+    q: 'What warranty comes with a metal roof?',
+    a: `You get our ${site.warrantyYears}-year workmanship warranty plus the metal manufacturer’s warranty on the panels and finish, registered in your name.`,
+  },
+];
+---
+<ServicePage
+  slug="metal-roof-replacement"
+  name="Metal Roof Replacement"
+  serviceType="Metal roof replacement: standing seam, stone-coated steel and metal panel roofs"
+  metaTitle="Metal Roof Replacement in Arizona | Desert Crown Roofing"
+  metaDescription={`Standing seam and stone-coated steel roofs built for Arizona heat and monsoon wind. Full tear-off, new underlayment, ${site.warrantyYears}-year workmanship warranty.`}
+  h1="Metal Roof Replacement in"
+  intro="Standing seam and stone-coated steel roofs that reflect desert sun, shed monsoon rain fast and last for decades, installed by our own crew."
+  heroImg={heroImg}
+  heroAlt="Gray standing seam metal roof installed by our crew"
+  formRoof="Metal"
+  formHeading="Get a free metal roof inspection"
+  quick={{
+    q: 'Is a metal roof a good choice in Arizona?',
+    a: 'Yes. A standing seam metal roof lasts about 40 to 60 years in Arizona, reflects much of the sun’s heat when it has a light or cool-rated finish, and handles monsoon wind and rain well when installed to code. It costs more upfront than shingle, but it can outlast two or three shingle roofs, which makes it one of the best long-term roofs for desert heat.',
+  }}
+  facts={[
+    { k: 'Typical job', v: '3–7 days' },
+    { k: 'Life in AZ', v: '40–60 yrs' },
+    { k: 'Warranty', v: `${site.warrantyYears} yrs` },
+  ]}
+  why={{
+    eyebrow: 'Why metal works in the desert',
+    heading: 'Built to move with the heat, not fight it.',
+    paragraphs: [
+      'An Arizona roof can swing more than 60 degrees between a summer afternoon and the night after. Metal panels grow and shrink with that swing every day, so the way they are fastened matters more than the metal itself.',
+      'Standing seam panels are held by hidden clips that let each panel move without stretching the screw holes. Exposed-fastener panels are screwed straight through, and over time the sun cracks the rubber washers and those screw holes start to leak.',
+      'A light, cool-rated finish reflects much of the sun before it reaches the attic, and the smooth surface sheds monsoon rain and dust quickly.',
+    ],
+  }}
+  signs={{
+    heading: 'Signs it is time to go metal',
+    items: [
+      'Your shingle roof is near 15 to 20 years old',
+      'Repeated leaks or repairs on the same roof',
+      'A very hot attic or rising cooling bills',
+      'Monsoon wind keeps lifting or tearing shingles',
+      'Old metal roof with rust, loose screws or leaking seams',
+      'You plan to stay and want a roof you only buy once',
+    ],
+  }}
+  process={{
+    heading: 'How we install a metal roof',
+    intro: 'Most metal roofs are finished in three to seven working days. We only open as much roof as we can close the same day.',
+    img: processImg,
+    imgAlt: 'Close-up of standing seam metal panels with a new hip and ridge cap',
+    steps: [
+      { t: 'Inspect and quote', d: 'We check the deck, attic ventilation and roof shape, then give you a written quote with panel and color options.' },
+      { t: 'Tear off to the deck', d: 'The old roof comes off, and any soft or damaged decking is replaced and photographed.' },
+      { t: 'Underlayment and trim', d: 'High-temperature underlayment, drip edge, valley metal and flashing go down before any panels.' },
+      { t: 'Panels, ridge and flashing', d: 'Panels are fastened with clips that allow for heat movement, then hips, ridges, vents and walls are capped and sealed.' },
+      { t: 'Clean-up and warranty', d: `Metal scraps and fasteners are swept up, then final photos, a walk-through, and your ${site.warrantyYears}-year warranty in writing.` },
+    ],
+  }}
+  table={{
+    eyebrow: 'Metal roof options',
+    heading: 'Pick the metal roof that fits your home',
+    intro: 'Typical lifespans in Arizona. Your quote prices each option so you can compare.',
+    columns: ['Metal roof', 'Typical life in Arizona', 'Upkeep', 'Cost'],
+    rows: [
+      { cells: ['Exposed-fastener panels', '20–30 years', 'Screws and washers checked', '$$'] },
+      { cells: ['Standing seam metal', '40–60 years', 'Very low', '$$$'], pick: true },
+      { cells: ['Stone-coated steel', '40–50 years', 'Low', '$$$'] },
+    ],
+  }}
+  faq={faq}
+  faqHeading="Metal roofing questions"
+  related={['roof-replacement', 'roof-inspection', 'monsoon-storm-damage']}
+  ctaHeading="A metal roof you only buy once"
+/>

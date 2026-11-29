@@ -1,0 +1,173 @@
+---
+import ServicePage from '../components/ServicePage.astro';
+import Icon from '../components/Icon.astro';
+import heroImg from '../assets/photos/az/roofer-installing-tile.jpg';
+import processImg from '../assets/photos/work/shingle-ridge-detail.jpg';
+import InstantEstimate from '../components/react/InstantEstimate';
+import { site, estimate } from '../data/site';
+
+const faq = [
+  {
+    q: 'How much does a roof replacement cost in Arizona?',
+    a: 'It depends on roof size, pitch, material and how much decking needs replacing. Shingle roofs cost the least, tile and standing seam metal cost more but last much longer. We give you an itemized written quote after a free inspection, with material options side by side.',
+  },
+  {
+    q: 'How long does a roof replacement take?',
+    a: 'Most Arizona homes take 2 to 5 working days. Tile and metal roofs take longer than shingle. We only open as much roof as we can close the same day, so your home is never left exposed overnight.',
+  },
+  {
+    q: 'Is a metal roof a good choice in Arizona?',
+    a: 'Yes. Metal reflects much of the sun’s heat, handles monsoon wind well when installed to code, and standing seam metal can last 40 to 60 years. Light-colored and coated metal panels can help lower attic temperatures in summer.',
+  },
+  {
+    q: 'Should I replace my tile roof or just the underlayment?',
+    a: 'If your tiles are in good shape, an underlayment replacement (lift and relay) is usually the better value: we reuse your tiles over new underlayment. A full tile roof replacement makes sense when many tiles are brittle or broken, or when you want a new color or style.',
+  },
+  {
+    q: 'Do you tear off the old roof?',
+    a: 'Yes. We tear off to the roof deck so we can check and replace damaged decking before the new roof goes on. Layering a new roof over an old one hides problems and shortens the life of the new roof.',
+  },
+  {
+    q: 'What warranty comes with a new roof?',
+    a: `Every replacement includes our ${site.warrantyYears}-year workmanship warranty plus the manufacturer warranty on materials, registered in your name and given to you in writing.`,
+  },
+  {
+    q: 'Do I need a permit and HOA approval?',
+    a: 'Most Arizona cities require a permit for a full re-roof, and many HOAs must approve the material and color first. We pull the permit, schedule the city inspections, and prepare the details your HOA asks for.',
+  },
+];
+
+const types = [
+  {
+    icon: 'tile',
+    title: 'Tile roof replacement',
+    text: 'New concrete or clay tile over high-temperature underlayment, new battens and new flashing. The right choice when your tiles are brittle, broken or you want a new look. If your tiles are still sound, we may recommend an underlayment replacement instead.',
+    link: { href: '/tile-roof-underlayment-replacement/', label: 'Compare with underlayment replacement' },
+  },
+  {
+    icon: 'replace',
+    title: 'Metal roof replacement',
+    text: 'Standing seam and stone-coated steel roofs that reflect desert sun, shed monsoon rain fast and last for decades. Standing seam panels use hidden fasteners and allow for the heat expansion Arizona roofs go through every day.',
+    link: { href: '/metal-roof-replacement/', label: 'Metal roof replacement' },
+  },
+  {
+    icon: 'shingle',
+    title: 'Shingle roof replacement',
+    text: 'Architectural shingles rated for high heat and high wind. The lowest upfront cost of a full replacement, with a cool-roof color option to reflect more sun.',
+    link: { href: '/shingle-roofing/', label: 'Shingle roofing' },
+  },
+  {
+    icon: 'foam',
+    title: 'Foam and flat roof replacement',
+    text: 'Spray foam, coatings and low-slope systems for flat roofs. We rebuild the slope so water drains to the scuppers instead of ponding.',
+    link: { href: '/foam-flat-roofing/', label: 'Foam & flat roofs' },
+  },
+];
+---
+<ServicePage
+  slug="roof-replacement"
+  name="Roof Replacement"
+  serviceType="Residential roof replacement: tile, metal, shingle and foam"
+  metaTitle="Roof Replacement in Arizona | Tile & Metal | Desert Crown"
+  metaDescription={`Tile, metal, shingle and foam roof replacement across Arizona. ${site.yearsExperience} years of experience, ${site.warrantyYears}-year workmanship warranty, ${site.roc}. Free inspection.`}
+  h1="Roof Replacement in"
+  intro="Tile, metal, shingle and foam roofs, torn off to the deck and rebuilt for 115° summers and monsoon storms. One crew, one written quote, and a warranty in your name."
+  heroImg={heroImg}
+  heroAlt="Roofer installing concrete roof tiles on a stucco home"
+  heroPos="object-[70%_40%]"
+  formHeading="Get a free roof replacement quote"
+  quick={{
+    q: 'When should you replace your roof in Arizona?',
+    a: `Replace your roof when repairs no longer stop the leaks, when shingles are 18 to 22 years old, when tiles are breaking or brittle across the roof, or when the decking underneath has gone soft. ${site.name} inspects the roof for free, shows you photos, and tells you if a repair or underlayment replacement will do instead.`,
+  }}
+  facts={[
+    { k: 'Typical job', v: '2–5 days' },
+    { k: 'Warranty', v: `${site.warrantyYears} yrs` },
+    { k: 'Experience', v: `${site.yearsExperience} yrs` },
+  ]}
+  why={{
+    eyebrow: 'Why Arizona roofs wear out',
+    heading: 'Desert heat ages a roof faster than you think',
+    paragraphs: [
+      'Arizona roof surfaces can pass 160°F in July. That heat dries out underlayment, bakes the oils out of shingles and makes old tiles brittle. A roof rated for 25 years in a cooler state often needs replacing years earlier here.',
+      'Then the monsoon arrives. Strong wind lifts weakened shingles and tiles, and sideways rain finds every gap around valleys, vents and walls. Most roofs that fail, fail in the first big storm of the season.',
+      'A replacement done right fixes the whole system, not just the surface: decking, underlayment, flashing, ventilation and the roof covering, all built for the desert.',
+    ],
+  }}
+  signs={{
+    heading: 'Signs it may be time for a new roof',
+    items: [
+      'Leaks in more than one place, or leaks that come back after repairs',
+      'Shingles that are curling, cracked or losing granules',
+      'Many cracked, slipped or brittle tiles across the roof',
+      'Soft or sagging spots when walking the roof',
+      'Roof is 20 or more years old with the original underlayment',
+      'Rising cooling bills and a very hot attic',
+    ],
+  }}
+  process={{
+    heading: 'How we replace a roof',
+    intro: 'Clean, planned and inspected at every stage. You get photos of the deck before anything new goes on.',
+    img: processImg,
+    imgAlt: 'New shingle roof with ridge vent installed by our crew',
+    steps: [
+      { t: 'Free inspection and quote', d: 'We inspect the roof and attic, take photos, and give you an itemized quote with material options side by side.' },
+      { t: 'Permits and HOA', d: 'We pull the city permit and prepare the material and color details your HOA needs.' },
+      { t: 'Protect and tear off', d: 'Tarps over landscaping and walls, then we tear off to the deck and haul debris away daily.' },
+      { t: 'Deck, underlayment, flashing', d: 'Damaged decking is replaced and photographed. New high-temperature underlayment, drip edge, valleys and flashings go on.' },
+      { t: 'New roof and walk-through', d: `The new roof is installed, the city inspection is passed, and we walk it with you and hand over your ${site.warrantyYears}-year warranty in writing.` },
+    ],
+  }}
+  table={{
+    eyebrow: 'Roofing materials',
+    heading: 'Compare roof types for Arizona homes',
+    intro: 'Typical lifespans in Arizona conditions. Your written quote shows real prices for each option that fits your home.',
+    columns: ['Material', 'Typical life in Arizona', 'Heat performance', 'Cost'],
+    rows: [
+      { cells: ['Architectural shingle', '18–22 years', 'Good', '$'] },
+      { cells: ['Concrete tile', '40–50+ years (underlayment 20–30)', 'Very good', '$$'], pick: true },
+      { cells: ['Clay tile', '50+ years (underlayment 20–30)', 'Very good', '$$$'] },
+      { cells: ['Stone-coated steel', '40–50 years', 'Very good', '$$'] },
+      { cells: ['Standing seam metal', '40–60 years', 'Excellent', '$$$'] },
+      { cells: ['Spray foam (flat roofs)', '25+ years with recoats', 'Excellent', '$$'] },
+    ],
+  }}
+  roofAge={{ heading: 'How much life is left in your roof?' }}
+  faq={faq}
+  faqHeading="Roof replacement questions"
+  related={['tile-roof-underlayment-replacement', 'roof-inspection', 'roof-repair']}
+  ctaHeading="Get a roof built for the next 30 Arizona summers"
+>
+  <!-- ROOF TYPES WE REPLACE -->
+  <section id="types" class="scroll-mt-24 border-t border-line bg-white py-20 sm:py-24">
+    <div class="container-x">
+      <div class="max-w-3xl">
+        <p class="eyebrow">Roof types</p>
+        <h2 class="h-section mt-3">Tile, metal, shingle and foam roof replacement</h2>
+        <p class="lede mt-5">Every roof type common in Arizona, installed by one crew with the same inspection, permit handling and warranty.</p>
+      </div>
+      <div class="mt-12 grid gap-6 md:grid-cols-2">
+        {types.map((t) => (
+          <article class="flex flex-col rounded-2xl bg-sand p-8 ring-1 ring-line">
+            <span class="flex h-12 w-12 items-center justify-center rounded-lg bg-night text-copper-light"><Icon name={t.icon} class="h-6 w-6" /></span>
+            <h3 class="mt-5 text-[28px] font-bold">{t.title}</h3>
+            <p class="mt-3 flex-1 text-[17px] text-muted">{t.text}</p>
+            {t.link && <a href={t.link.href} class="mt-5 inline-flex items-center gap-2 font-display text-[18px] font-semibold text-copper-dark">{t.link.label} <Icon name="arrow" class="h-5 w-5" /></a>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTANT ESTIMATE -->
+  <section id="estimate" class="scroll-mt-24 py-20 sm:py-24">
+    <div class="container-x">
+      <div class="max-w-3xl">
+        <p class="eyebrow">Instant estimate</p>
+        <h2 class="h-section mt-3">What will a new roof cost?</h2>
+        <p class="lede mt-5">A ballpark range in seconds. Your free inspection and written quote give the real number.</p>
+      </div>
+      <div class="mt-10"><InstantEstimate client:visible types={estimate.types} minJob={estimate.minJob} sample={estimate.sample} ctaHref="#inspection" /></div>
+    </div>
+  </section>
+</ServicePage>

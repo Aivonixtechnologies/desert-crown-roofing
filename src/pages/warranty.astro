@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import heroImg from '../assets/photos/work/brown-shingle-roof.jpg';
+import { site } from '../data/site';
+import { faqSchema } from '../data/faq';
+import { breadcrumb, webPage } from '../data/schema';
+
+const path = '/warranty/';
+const description = `Every Desert Crown roof comes with a ${site.warrantyYears}-year workmanship warranty plus the manufacturer warranty, in writing and in your name. See what is covered.`;
+
+const covered = [
+  'Leaks caused by how we installed flashing, valleys or underlayment',
+  'Fastening problems on the roof we installed',
+  'Repairs to fix our own workmanship, at no cost to you',
+  'Manufacturer defects in materials, under the manufacturer’s terms',
+];
+const notCovered = [
+  'Storm, hail or falling-tree damage (usually an insurance matter)',
+  'Damage from foot traffic or work by other trades',
+  'Changes or repairs made by someone else',
+  'Damage from skipped basic maintenance',
+];
+
+const faq = [
+  {
+    q: `What does the ${site.warrantyYears}-year workmanship warranty cover?`,
+    a: 'It covers problems caused by our installation work, such as leaks from flashing, valleys or fastening we installed. The exact terms are written in the warranty document you receive when the job is finished.',
+  },
+  {
+    q: 'What is the difference between a workmanship and a manufacturer warranty?',
+    a: 'A workmanship warranty covers the quality of the installation and comes from the roofer. A manufacturer warranty covers defects in the materials and comes from the company that made them. You need both, because most roof failures are installation problems, not material defects.',
+  },
+  {
+    q: 'What is usually not covered by a roof warranty?',
+    a: 'Damage from storms, falling trees, foot traffic by other trades, alterations by someone else, or lack of basic maintenance is usually not covered. Storm damage is often a homeowners insurance matter instead.',
+  },
+  {
+    q: 'Does the warranty transfer if I sell my home?',
+    a: 'Ask us about your specific roof. Transfer rules depend on the manufacturer and are written in your warranty documents.',
+  },
+  {
+    q: 'How do I make a warranty claim?',
+    a: 'Call or email us with your address and a description or photo of the problem. We inspect it, and if it is covered we schedule the repair.',
+  },
+];
+---
+<Base
+  title={`Roof Warranty: ${site.warrantyYears}-Year Workmanship | Desert Crown Roofing`}
+  description={description}
+  schema={[webPage('WebPage', 'Roof warranty', path, description), breadcrumb('Warranty', path), faqSchema(faq)]}
+>
+  <PageHero
+    crumb="Warranty"
+    kicker="In writing, in your name"
+    title={`A ${site.warrantyYears}-year warranty you can actually read`}
+    intro="Two warranties protect every new roof: ours on the workmanship, and the manufacturer's on the materials. Both are written down and registered in your name."
+    image={heroImg}
+    imageAlt="New architectural shingle roof installed by our crew"
+  />
+
+  <!-- TWO WARRANTIES -->
+  <section class="py-20 sm:py-24">
+    <div class="container-x grid gap-6 md:grid-cols-2">
+      <article class="relative overflow-hidden rounded-2xl bg-night p-9 text-white shadow-xl sm:p-11">
+        <p class="font-display text-[110px] font-bold leading-none text-copper-light">{site.warrantyYears}<span class="ml-2 text-[34px] text-white">years</span></p>
+        <h2 class="mt-4 text-[32px] font-bold !text-white">Workmanship warranty</h2>
+        <p class="mt-3 text-[17.5px] text-white/80">Our promise on the installation itself. If a leak or failure is caused by how we installed your roof, we come back and fix it at no cost to you.</p>
+      </article>
+      <article class="rounded-2xl bg-sand p-9 ring-1 ring-line sm:p-11">
+        <span class="flex h-16 w-16 items-center justify-center rounded-2xl bg-copper-dark text-white"><Icon name="doc" class="h-8 w-8" /></span>
+        <h2 class="mt-6 text-[32px] font-bold">Manufacturer warranty</h2>
+        <p class="mt-3 text-[17.5px] text-muted">The warranty on the materials from the company that made them, such as the underlayment, shingles, tiles or coating. We register it in your name so it’s on file if you ever need it.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- COVERED / NOT COVERED -->
+  <section class="bg-sand py-20 sm:py-24">
+    <div class="container-x">
+      <h2 class="text-[38px] font-bold sm:text-[50px]">What’s covered, and what isn’t</h2>
+      <p class="lede mt-4">Plain answers up front. The exact terms are in the written warranty you receive.</p>
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        <div class="rounded-2xl bg-white p-8 shadow-sm ring-1 ring-line">
+          <h3 class="flex items-center gap-3 text-[26px] font-bold"><span class="flex h-9 w-9 items-center justify-center rounded-full bg-success text-white"><Icon name="check" class="h-5 w-5" /></span>Covered</h3>
+          <ul class="mt-6 space-y-4">
+            {covered.map((c) => <li class="flex gap-3 text-[17px] text-ink"><Icon name="check" class="mt-0.5 h-5 w-5 flex-none text-success" />{c}</li>)}
+          </ul>
+        </div>
+        <div class="rounded-2xl bg-white p-8 shadow-sm ring-1 ring-line">
+          <h3 class="flex items-center gap-3 text-[26px] font-bold"><span class="flex h-9 w-9 items-center justify-center rounded-full bg-alert text-white"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></span>Usually not covered</h3>
+          <ul class="mt-6 space-y-4">
+            {notCovered.map((c) => <li class="flex gap-3 text-[17px] text-ink"><svg viewBox="0 0 24 24" class="mt-0.5 h-5 w-5 flex-none text-alert" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>{c}</li>)}
+          </ul>
+          <a href="/monsoon-storm-damage/" class="mt-6 inline-flex items-center gap-2 font-display text-[17px] font-semibold text-copper-dark">Storm damage? See how insurance works <Icon name="arrow" class="h-4 w-4" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faq} heading="Warranty questions" />
+  <CtaBand heading="A roof you don't have to worry about" />
+</Base>

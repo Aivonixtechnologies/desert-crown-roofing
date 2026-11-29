@@ -1,0 +1,22 @@
+---
+// noindex until real job photos are added (also excluded from sitemap in astro.config.mjs).
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+---
+<Base
+  title="Roofing Projects | Desert Crown Roofing"
+  description="Before-and-after photos of tile, metal, shingle and foam roofing projects by Desert Crown Roofing across the Phoenix Valley, sorted by city and roof type."
+  noindex
+>
+  <PageHero crumb="Projects" title="Recent roofing projects" intro="Before-and-after photos from real Desert Crown jobs, sorted by city and roof type." />
+  <section class="py-20 sm:py-24">
+    <div class="container-x">
+      <div class="rounded-2xl border-2 border-dashed border-line px-6 py-16 text-center">
+        <p class="font-display text-[28px] font-bold text-night">Project photos coming soon</p>
+        <p class="mx-auto mt-3 max-w-[48ch] text-[17px] text-muted">We are adding before-and-after photos from our recent jobs, labeled by city and roof type.</p>
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

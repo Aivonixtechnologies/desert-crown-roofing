@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site';
+import { breadcrumb } from '../data/schema';
+---
+<Base
+  title="Terms of Use | Desert Crown Roofing"
+  description="The terms that apply to using the Desert Crown Roofing website, including how website information, estimates and our Arizona ROC contractor license apply."
+  schema={[breadcrumb('Terms of Use', '/terms/')]}
+>
+  <PageHero crumb="Terms of Use" title="Terms of use" intro="Last updated: November 2026" />
+  <section class="py-16 sm:py-20">
+    <div class="container-x max-w-3xl space-y-8 text-[17px] leading-relaxed text-muted [&_h2]:text-[28px] [&_h2]:font-bold [&_h2]:text-night">
+      <div>
+        <h2>Website information</h2>
+        <p class="mt-3">The information on this website, including roof lifespans, cost levels and tool results such as the Roof Age Checker, is general guidance for Arizona homes. It is not a quote or a promise about your specific roof. Only an inspection can tell you your roof’s real condition.</p>
+      </div>
+      <div>
+        <h2>Quotes and contracts</h2>
+        <p class="mt-3">Prices and scope of work are set only in a written quote or contract signed by both you and {site.legalName}. Nothing on this website creates a contract.</p>
+      </div>
+      <div>
+        <h2>Warranties</h2>
+        <p class="mt-3">Warranty coverage is set by the written warranty documents you receive with your completed project, including our workmanship warranty and any manufacturer warranties.</p>
+      </div>
+      <div>
+        <h2>Contractor license</h2>
+        <p class="mt-3">{site.legalName} is licensed by the Arizona Registrar of Contractors, {site.roc}. You can verify a contractor’s license and file a complaint with the Registrar of Contractors at <a href="https://azroc.gov/" rel="noopener" class="font-semibold text-copper-dark">azroc.gov</a>.</p>
+      </div>
+      <div>
+        <h2>Website content</h2>
+        <p class="mt-3">The text, design and logo on this site belong to {site.legalName}. Some photos are licensed from third parties and credited in the footer.</p>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <p class="mt-3">Questions about these terms: <a href={`mailto:${site.email}`} class="font-semibold text-copper-dark">{site.email}</a></p>
+      </div>
+    </div>
+  </section>
+</Base>

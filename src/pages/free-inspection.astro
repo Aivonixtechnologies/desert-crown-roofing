@@ -1,0 +1,85 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import LeadForm from '../components/react/LeadForm';
+import heroImg from '../assets/photos/az/scottsdale-chaparral-lake.jpg';
+import { site, areas } from '../data/site';
+import { breadcrumb, webPage } from '../data/schema';
+
+const path = '/free-inspection/';
+const description = 'Book a free roof inspection with Desert Crown Roofing. Call, or send your roof type, ZIP and phone. We call back within one business hour. Serving Arizona.';
+
+const next = [
+  { t: 'We call you back', d: 'Within one business hour, to ask a few questions and set a time that suits you.', icon: 'phone' },
+  { t: 'Free inspection', d: 'A roofer checks your roof and attic and takes photos. About an hour on site.', icon: 'inspect' },
+  { t: 'Photo report and quote', d: 'You get the photos, a plain-English summary and a written quote if work is needed.', icon: 'doc' },
+];
+const contact = [
+  { icon: 'phone', k: 'Call', v: site.phone, href: site.phoneHref },
+  { icon: 'doc', k: 'Email', v: site.email, href: `mailto:${site.email}` },
+  { icon: 'clock', k: 'Hours', v: site.hours },
+  { icon: 'shield', k: 'License', v: `${site.roc} · Licensed, bonded & insured` },
+];
+---
+<Base
+  title="Contact Us & Book a Free Inspection | Desert Crown Roofing"
+  description={description}
+  schema={[webPage('ContactPage', 'Contact Desert Crown Roofing', path, description), breadcrumb('Free Inspection', path)]}
+>
+  <section class="relative isolate overflow-hidden bg-night-deep text-white lg:flex lg:min-h-[calc(100svh-116px)] lg:max-h-[820px] lg:items-center">
+    <Picture src={heroImg} alt="Homes around Chaparral Lake in Scottsdale, Arizona" widths={[800, 1280, 1920, 2400]} sizes="100vw" formats={['avif', 'webp']} loading="eager" fetchpriority="high" quality={60} class="absolute inset-0 -z-20 h-full w-full object-cover" />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-night-deep/95 via-night-deep/70 to-night-deep/20"></div>
+    <div class="container-x grid w-full items-center gap-10 py-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+      <div>
+        <nav aria-label="Breadcrumb" class="text-[14.5px] text-white/70">
+          <ol class="flex items-center gap-2"><li><a href="/" class="hover:text-white">Home</a></li><li aria-hidden="true">/</li><li aria-current="page" class="text-white">Free Inspection</li></ol>
+        </nav>
+        <h1 class="mt-5 text-[clamp(40px,min(5vw,8vh),64px)] font-bold !text-white">Book a free roof inspection</h1>
+        <p class="mt-5 max-w-[50ch] text-[19px] leading-relaxed text-white/85">Tell us your roof type, ZIP and phone, or call us directly. A roofer, not a call center, gets back to you.</p>
+        <ul class="mt-8 grid gap-3 sm:grid-cols-2">
+          {contact.map((c) => (
+            <li class="rounded-xl border border-white/15 bg-white/5 p-4 backdrop-blur">
+              <p class="flex items-center gap-2 text-[13.5px] uppercase tracking-[0.1em] text-white/60"><Icon name={c.icon} class="h-4 w-4 text-copper-light" />{c.k}</p>
+              {c.href
+                ? <a href={c.href} class="mt-1 block break-words font-display text-[20px] font-semibold text-white hover:text-copper-light">{c.v}</a>
+                : <p class="mt-1 font-display text-[18px] font-semibold text-white">{c.v}</p>}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div id="inspection" class="scroll-mt-28 lg:justify-self-end">
+        <div class="w-full lg:w-[440px]"><LeadForm client:load idPrefix="contact" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 sm:py-24">
+    <div class="container-x">
+      <p class="eyebrow">What happens next</p>
+      <h2 class="mt-3 text-[38px] font-bold sm:text-[50px]">Three simple steps</h2>
+      <ol class="mt-12 grid gap-5 md:grid-cols-3">
+        {next.map((s, i) => (
+          <li class={`relative rounded-2xl p-8 ${i === 1 ? 'bg-night text-white' : 'bg-sand'}`}>
+            <span class="absolute right-7 top-6 font-display text-[64px] font-bold leading-none opacity-15">{i + 1}</span>
+            <span class={`flex h-12 w-12 items-center justify-center rounded-xl ${i === 1 ? 'bg-copper-dark text-white' : 'bg-white text-copper-dark'}`}><Icon name={s.icon} class="h-6 w-6" /></span>
+            <h3 class={`mt-5 text-[26px] font-bold ${i === 1 ? '!text-white' : ''}`}>{s.t}</h3>
+            <p class={`mt-2 text-[16.5px] ${i === 1 ? 'text-white/75' : 'text-muted'}`}>{s.d}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="mt-10 flex flex-col items-start justify-between gap-4 rounded-2xl border-2 border-copper/40 bg-copper/[0.05] p-6 sm:flex-row sm:items-center">
+        <p class="text-[18px] text-ink"><strong class="text-night">Leaking right now?</strong> Call us so we can help secure your roof.</p>
+        <a href={site.phoneHref} class="btn-primary"><Icon name="phone" class="h-5 w-5" />{site.phone}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-line bg-sand py-16">
+    <div class="container-x">
+      <h2 class="text-[30px] font-bold">Areas we serve</h2>
+      <p class="mt-3 max-w-[80ch] text-[17px] text-muted">{areas.flatMap((a) => a.cities).join(' · ')}</p>
+      <a href="/service-areas/" class="mt-4 inline-flex items-center gap-2 font-display text-[18px] font-semibold text-copper-dark">See all service areas <Icon name="arrow" class="h-5 w-5" /></a>
+    </div>
+  </section>
+</Base>

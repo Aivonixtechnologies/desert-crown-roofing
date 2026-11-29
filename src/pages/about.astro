@@ -1,0 +1,120 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import heroImg from '../assets/photos/az/scottsdale-mccormick-ranch.jpg';
+import crewImg from '../assets/photos/work/crew-on-roof.jpg';
+import deckImg from '../assets/photos/work/flat-roof-new-deck.jpg';
+import { site } from '../data/site';
+import { breadcrumb, webPage } from '../data/schema';
+
+const path = '/about/';
+const description = `Desert Crown Roofing is a licensed Arizona roofing contractor (${site.roc}) with ${site.yearsExperience} years of hands-on roofing experience. Meet the company.`;
+
+const values = [
+  { icon: 'camera', title: 'Show, don’t tell', text: 'Every inspection comes with photos, so you see what we see before you spend a dollar.' },
+  { icon: 'doc', title: 'Written, itemized quotes', text: 'Every line explained, options side by side, and no “sign today” pricing.' },
+  { icon: 'layers', title: 'Fix the real cause', text: 'We repair the layer that failed, not just the stain on your ceiling.' },
+  { icon: 'broom', title: 'Respect your home', text: 'Tarps over landscaping, daily clean-up and magnetic nail sweeps.' },
+];
+
+const facts = [
+  { k: 'Roofing experience', v: `${site.yearsExperience} years` },
+  { k: 'Arizona license', v: site.roc },
+  { k: 'License class', v: 'CR-42 dual' },
+  { k: 'Workmanship warranty', v: `${site.warrantyYears} years` },
+  { k: 'Service area', v: 'Phoenix Valley' },
+];
+---
+<Base
+  title="About Desert Crown Roofing | Licensed Arizona Roofer"
+  description={description}
+  schema={[webPage('AboutPage', 'About Desert Crown Roofing', path, description), breadcrumb('About', path)]}
+>
+  <PageHero
+    crumb="About"
+    kicker={`Licensed Arizona roofer · ${site.roc}`}
+    title={`A new name with ${site.yearsExperience} years on the roof`}
+    intro={`Desert Crown Roofing is licensed, insured, and built around one idea: tell homeowners the truth about their roof, show them photos, and fix it right.`}
+    image={heroImg}
+    imageAlt="Aerial view of McCormick Ranch homes and lake in Scottsdale, Arizona"
+  />
+
+  <!-- STORY + FACTS -->
+  <section class="py-20 sm:py-28">
+    <div class="container-x grid gap-14 lg:grid-cols-[1.15fr_0.85fr]">
+      <div>
+        <p class="eyebrow">Who we are</p>
+        <h2 class="mt-3 text-[38px] font-bold sm:text-[50px]">{site.yearsExperience} years of roofing, one simple standard</h2>
+        <div class="mt-7 space-y-5 text-[18px] leading-relaxed text-ink/80">
+          <p class="text-[20px] text-ink">Desert Crown Roofing LLC is a licensed Arizona roofing contractor. The company name is new. The experience is not: our team brings {site.yearsExperience} years of hands-on roofing to every job.</p>
+          <p>We replace and repair tile, metal, shingle and foam roofs, and we specialize in the problem behind most Arizona tile leaks: worn underlayment under tiles that still look fine from the street.</p>
+          <p>We started Desert Crown to do roofing the way homeowners wish it were done: a real inspection with photos, a written quote you can understand, a crew that cleans up, and a warranty in writing.</p>
+        </div>
+        <div class="mt-10 grid grid-cols-2 gap-4">
+          <figure>
+            <Picture src={crewImg} alt="Our roofer working on a shingle roof" widths={[400, 700]} sizes="(min-width: 1024px) 330px, 50vw" formats={['avif', 'webp']} class="aspect-[4/3] w-full rounded-2xl object-cover" />
+            <figcaption class="mt-2 text-[14px] text-muted">Our crew at work</figcaption>
+          </figure>
+          <figure>
+            <Picture src={deckImg} alt="New flat roof deck prepared before coating" widths={[400, 700]} sizes="(min-width: 1024px) 330px, 50vw" formats={['avif', 'webp']} class="aspect-[4/3] w-full rounded-2xl object-cover" />
+            <figcaption class="mt-2 text-[14px] text-muted">Every deck photographed before it’s covered</figcaption>
+          </figure>
+        </div>
+      </div>
+      <aside class="h-fit overflow-hidden rounded-2xl bg-night text-white shadow-xl lg:sticky lg:top-32">
+        <div class="bg-copper-dark px-8 py-5">
+          <p class="font-display text-[24px] font-bold">Company facts</p>
+        </div>
+        <dl class="divide-y divide-white/10 px-8 py-3">
+          {facts.map((f) => (
+            <div class="flex items-center justify-between gap-4 py-4">
+              <dt class="text-[15.5px] text-white/70">{f.k}</dt>
+              <dd class="font-display text-[20px] font-semibold text-copper-light">{f.v}</dd>
+            </div>
+          ))}
+        </dl>
+        <div class="px-8 pb-8">
+          <a href="https://azroc.gov/" rel="noopener" class="btn-primary w-full">Verify our license on AZ ROC</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="bg-sand py-20 sm:py-24">
+    <div class="container-x">
+      <p class="eyebrow">How we work</p>
+      <h2 class="mt-3 text-[38px] font-bold sm:text-[50px]">What you can expect from us</h2>
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {values.map((v, i) => (
+          <div class={`rounded-2xl p-7 shadow-sm ${i % 2 === 0 ? 'bg-night text-white' : 'bg-white ring-1 ring-line'}`}>
+            <span class={`flex h-12 w-12 items-center justify-center rounded-xl ${i % 2 === 0 ? 'bg-copper-dark text-white' : 'bg-sand text-copper-dark'}`}><Icon name={v.icon} class="h-6 w-6" /></span>
+            <h3 class={`mt-5 text-[25px] font-bold ${i % 2 === 0 ? '!text-white' : ''}`}>{v.title}</h3>
+            <p class={`mt-2 text-[16px] ${i % 2 === 0 ? 'text-white/75' : 'text-muted'}`}>{v.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- LICENSE -->
+  <section class="py-20 sm:py-24">
+    <div class="container-x">
+      <div class="grid gap-10 rounded-2xl border-2 border-copper/40 bg-copper/[0.05] p-8 sm:p-12 lg:grid-cols-[1fr_1fr] lg:items-center">
+        <div>
+          <p class="eyebrow">Licensed and insured</p>
+          <h2 class="mt-3 text-[34px] font-bold sm:text-[44px]">Check any roofer’s license before you hire</h2>
+        </div>
+        <div class="space-y-4 text-[17.5px] text-ink/85">
+          <p>Arizona requires roofing contractors to be licensed by the Registrar of Contractors (ROC) and to show their license number on bids and advertising. Ours is <strong class="text-night">{site.roc}</strong>, a CR-42 dual license for residential and commercial roofing.</p>
+          <p>You can look up any contractor’s license status and complaint history for free. We encourage it. <a href="/blog/check-roofer-license-arizona/" class="font-semibold text-copper-dark underline underline-offset-4">Here’s how</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand heading="Get an honest look at your roof" />
+</Base>
