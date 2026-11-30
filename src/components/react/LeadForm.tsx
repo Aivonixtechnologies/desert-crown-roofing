@@ -12,6 +12,8 @@ function formatPhone(v: string) {
   return `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}`;
 }
 
+const live = !!site.emailjs.serviceId;
+
 // Arizona ZIP codes run 85001–86556.
 const isArizonaZip = (z: string) => /^\d{5}$/.test(z) && +z >= 85001 && +z <= 86556;
 
@@ -38,18 +40,33 @@ export default function LeadForm({ idPrefix, heading = 'Book your free roof insp
     if (Object.keys(next).length > 0) return;
 
     const page = window.location.pathname;
-    if (!site.leadEndpoint) {
-      setStatus('sent'); // preview mode: nothing is sent
+    // Bots fill the hidden field: show success but send nothing, so they don't use up the email quota.
+    if (!live || hp) {
+      setStatus('sent');
       return;
     }
     setStatus('sending');
     try {
       const params = new URLSearchParams(window.location.search);
-      const utm = Object.fromEntries([...params].filter(([k]) => k.startsWith('utm_') || k === 'gclid'));
-      const res = await fetch(site.leadEndpoint, {
+      const utm = [...params].filter(([k]) => k.startsWith('utm_') || k === 'gclid').map(([k, v]) => `${k}=${v}`).join(', ');
+      const { serviceId, templateId, publicKey } = site.emailjs;
+      const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ roof, zip, phone, page, referrer: document.referrer, utm, website: hp }),
+        body: JSON.stringify({
+          service_id: serviceId,
+          template_id: templateId,
+          user_id: publicKey,
+          template_params: {
+            phone,
+            roof,
+            zip,
+            page: window.location.origin + page,
+            referrer: document.referrer || 'Direct visit',
+            utm: utm || 'None',
+            submitted_at: new Date().toLocaleString('en-US', { timeZone: 'America/Phoenix', dateStyle: 'medium', timeStyle: 'short' }),
+          },
+        }),
       });
       if (!res.ok) throw new Error(String(res.status));
       track('generate_lead', { form: idPrefix, roof_type: roof, page });
@@ -67,9 +84,9 @@ export default function LeadForm({ idPrefix, heading = 'Book your free roof insp
         <p className="mt-3 text-[16px] text-muted">
           Thanks. A roofing specialist will call {phone} within one business hour to set up your free inspection.
         </p>
-        {!site.leadEndpoint && (
+        {!live && (
           <p className="mt-4 rounded-md bg-sand px-3 py-2 text-[13.5px] text-muted">
-            Preview note: on the live site this request is emailed and texted to the office instantly.
+            Preview note: on the live site this request is emailed to the office instantly.
           </p>
         )}
         <button type="button" onClick={() => setStatus('idle')} className="mt-5 font-display text-[17px] font-semibold text-copper-dark underline underline-offset-4">
