@@ -2,7 +2,7 @@
 export const site = {
   name: 'Desert Crown Roofing',
   legalName: 'Desert Crown Roofing LLC',
-  url: 'https://desrtcrownroofing.com',
+  url: 'https://desertcrownroofing.com',
   state: 'Arizona',
   phone: '(602) 654-2541',
   phoneHref: 'tel:+16026542541',
