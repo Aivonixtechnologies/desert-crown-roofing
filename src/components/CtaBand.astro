@@ -6,7 +6,7 @@ import { site } from '../data/site';
 interface Props { heading?: string; text?: string }
 const {
   heading = 'Know exactly what your roof needs',
-  text = 'Free inspection, a photo report you can keep, and a written quote. No pressure and no surprise add-ons.',
+  text = 'Free estimate, a photo report you can keep, and a written quote. No pressure and no surprise add-ons.',
 } = Astro.props;
 ---
 <section class="relative isolate overflow-hidden bg-night-deep">
@@ -18,7 +18,7 @@ const {
       <p class="mt-4 text-[19px] text-white/80">{text}</p>
     </div>
     <div class="flex flex-col gap-3 sm:flex-row">
-      <a href="/free-inspection/" class="btn-primary">Book Free Inspection</a>
+      <a href="/free-estimate/" class="btn-primary">Get Free Estimate</a>
       <a href={site.phoneHref} class="btn-ghost"><Icon name="phone" class="h-5 w-5" />{site.phone}</a>
     </div>
   </div>

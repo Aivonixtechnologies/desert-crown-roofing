@@ -10,7 +10,7 @@ const PITCH_FACTOR = 1.2;
 const FLAT_FACTOR = 1.05;
 const TWO_STORY_LABOR = 1.08;
 
-export default function InstantEstimate({ types, minJob = 0, sample = true, ctaHref = '/free-inspection/' }: Props) {
+export default function InstantEstimate({ types, minJob = 0, sample = true, ctaHref = '/free-estimate/' }: Props) {
   const [typeId, setTypeId] = useState(types[0].id);
   const [sqft, setSqft] = useState(2000);
   const [stories, setStories] = useState(1);
@@ -71,7 +71,7 @@ export default function InstantEstimate({ types, minJob = 0, sample = true, ctaH
         <a href={ctaHref} className="btn-primary mt-7 self-start">Get my exact price</a>
         <p className="mt-4 text-[13.5px] leading-relaxed text-muted">
           {sample ? 'Ballpark only, based on published Phoenix-area cost ranges for 2025–26. ' : 'Ballpark only, based on our typical Arizona pricing. '}
-          Roof size, pitch, access and repairs change the price. Your free inspection and written quote give the real number.
+          Roof size, pitch, access and repairs change the price. Your free estimate and written quote give the real number.
         </p>
       </div>
     </div>

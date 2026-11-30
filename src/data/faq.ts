@@ -17,7 +17,7 @@ export const homeFaqGroups: { id: string; label: string; items: QA[] }[] = [
     items: [
       {
         q: 'What roofing services does Desert Crown Roofing offer?',
-        a: 'Desert Crown Roofing replaces and repairs tile, metal, shingle and foam roofs in Arizona. That includes full roof replacement, tile underlayment replacement, roof repair, free inspections and roof certifications, monsoon and storm damage repair, and commercial and HOA roofing.',
+        a: 'Desert Crown Roofing replaces and repairs tile, metal, shingle and foam roofs in Arizona. That includes full roof replacement, tile underlayment replacement, roof repair, free estimates and roof certifications, monsoon and storm damage repair, and commercial and HOA roofing.',
       },
       {
         q: 'Is Desert Crown Roofing licensed and insured in Arizona?',
@@ -50,18 +50,18 @@ export const homeFaqGroups: { id: string; label: string; items: QA[] }[] = [
     label: 'Cost & payment',
     items: [
       {
-        q: 'Do you offer free roof inspections?',
-        a: 'Yes. Every inspection is free and includes a photo report, so you see what we see. You get a written quote with no pressure to sign.',
+        q: 'Do you offer free roof estimates?',
+        a: 'Yes. Every estimate is free and includes a photo report, so you see what we see. You get a written quote with no pressure to sign.',
       },
       {
         q: 'How much does a new roof cost in Arizona?',
-        a: 'It depends on size, pitch and material. Published Phoenix cost guides put shingle at roughly $4.50 to $10.50 per square foot and tile at roughly $9 to $20 or more. Our roof cost calculator gives a quick range, and a free inspection gives you a written quote.',
+        a: 'It depends on size, pitch and material. Published Phoenix cost guides put shingle at roughly $4.50 to $10.50 per square foot and tile at roughly $9 to $20 or more. Our roof cost calculator gives a quick range, and a free estimate gives you a written quote.',
       },
       {
         q: 'Do you offer financing?',
         a: site.financingLive
           ? 'Yes. Monthly payment options are available for qualified homeowners, so a needed roof does not have to wait.'
-          : 'We are setting up monthly payment plans for qualified homeowners. Ask about the current options during your free inspection.',
+          : 'We are setting up monthly payment plans for qualified homeowners. Ask about the current options during your free estimate.',
       },
       {
         q: 'Will my homeowners insurance cover monsoon damage?',
@@ -121,7 +121,7 @@ export const homeFaqGroups: { id: string; label: string; items: QA[] }[] = [
       },
       {
         q: 'How do I get started?',
-        a: `Fill in the 20-second form with your roof type, ZIP and phone, or call ${site.phone}. A roofer calls you back within one business hour to set up your free inspection.`,
+        a: `Fill in the short form with your name, phone, city and the service you need, or call ${site.phone}. A roofer calls you back within one business hour to set up your free estimate.`,
       },
     ],
   },

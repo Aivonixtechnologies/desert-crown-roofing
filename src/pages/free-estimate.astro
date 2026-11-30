@@ -7,12 +7,12 @@ import heroImg from '../assets/photos/az/scottsdale-chaparral-lake.jpg';
 import { site, areas } from '../data/site';
 import { breadcrumb, webPage } from '../data/schema';
 
-const path = '/free-inspection/';
-const description = 'Book a free roof inspection with Desert Crown Roofing. Call, or send your roof type, ZIP and phone. We call back within one business hour. Serving Arizona.';
+const path = '/free-estimate/';
+const description = 'Get a free roof estimate from Desert Crown Roofing. Call, or send your name, phone, city and the service you need. We call back within one business hour.';
 
 const next = [
   { t: 'We call you back', d: 'Within one business hour, to ask a few questions and set a time that suits you.', icon: 'phone' },
-  { t: 'Free inspection', d: 'A roofer checks your roof and attic and takes photos. About an hour on site.', icon: 'inspect' },
+  { t: 'Free estimate', d: 'A roofer checks your roof and attic and takes photos. About an hour on site.', icon: 'inspect' },
   { t: 'Photo report and quote', d: 'You get the photos, a plain-English summary and a written quote if work is needed.', icon: 'doc' },
 ];
 const contact = [
@@ -23,9 +23,9 @@ const contact = [
 ];
 ---
 <Base
-  title="Contact Us & Book a Free Inspection | Desert Crown Roofing"
+  title="Contact Us & Get a Free Estimate | Desert Crown Roofing"
   description={description}
-  schema={[webPage('ContactPage', 'Contact Desert Crown Roofing', path, description), breadcrumb('Free Inspection', path)]}
+  schema={[webPage('ContactPage', 'Contact Desert Crown Roofing', path, description), breadcrumb('Free Estimate', path)]}
 >
   <section class="relative isolate overflow-hidden bg-night-deep text-white lg:flex lg:min-h-[calc(100svh-116px)] lg:max-h-[820px] lg:items-center">
     <Picture src={heroImg} alt="Homes around Chaparral Lake in Scottsdale, Arizona" widths={[800, 1280, 1920, 2400]} sizes="100vw" formats={['avif', 'webp']} loading="eager" fetchpriority="high" quality={60} class="absolute inset-0 -z-20 h-full w-full object-cover" />
@@ -33,10 +33,10 @@ const contact = [
     <div class="container-x grid w-full items-center gap-10 py-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
       <div>
         <nav aria-label="Breadcrumb" class="text-[14.5px] text-white/70">
-          <ol class="flex items-center gap-2"><li><a href="/" class="hover:text-white">Home</a></li><li aria-hidden="true">/</li><li aria-current="page" class="text-white">Free Inspection</li></ol>
+          <ol class="flex items-center gap-2"><li><a href="/" class="hover:text-white">Home</a></li><li aria-hidden="true">/</li><li aria-current="page" class="text-white">Free Estimate</li></ol>
         </nav>
-        <h1 class="mt-5 text-[clamp(40px,min(5vw,8vh),64px)] font-bold !text-white">Book a free roof inspection</h1>
-        <p class="mt-5 max-w-[50ch] text-[19px] leading-relaxed text-white/85">Tell us your roof type, ZIP and phone, or call us directly. A roofer, not a call center, gets back to you.</p>
+        <h1 class="mt-5 text-[clamp(40px,min(5vw,8vh),64px)] font-bold !text-white">Get a free roof estimate</h1>
+        <p class="mt-5 max-w-[50ch] text-[19px] leading-relaxed text-white/85">Tell us your name, phone, city and the service you need, or call us directly. A roofer, not a call center, gets back to you.</p>
         <ul class="mt-8 grid gap-3 sm:grid-cols-2">
           {contact.map((c) => (
             <li class="rounded-xl border border-white/15 bg-white/5 p-4 backdrop-blur">
@@ -48,7 +48,7 @@ const contact = [
           ))}
         </ul>
       </div>
-      <div id="inspection" class="scroll-mt-28 lg:justify-self-end">
+      <div id="estimate" class="scroll-mt-28 lg:justify-self-end">
         <div class="w-full lg:w-[440px]"><LeadForm client:load idPrefix="contact" /></div>
       </div>
     </div>

@@ -65,4 +65,4 @@ Not every leak needs a new roof. In Phoenix, many tile roofs leak because the [u
 4. **License.** Check each roofer's license on the Arizona ROC website. See our guide on [how to check a roofer's license](/blog/check-roofer-license-arizona/).
 5. **No pressure pricing.** Be careful with "sign today" discounts.
 
-> Want a real number for your home? Our [free inspection](/free-inspection/) includes photos and an itemized written quote with material options side by side.
+> Want a real number for your home? Our [free estimate](/free-estimate/) includes photos and an itemized written quote with material options side by side.

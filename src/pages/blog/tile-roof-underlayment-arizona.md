@@ -58,4 +58,4 @@ Many roofs show **no outside signs at all**. That is why an inspection that look
 
 This is often called a **lift and relay** or **re-felt**. Because the tiles are reused, it usually costs much less than a full tile roof replacement. See our [roof replacement cost guide](/blog/roof-replacement-cost-phoenix/) for typical ranges.
 
-> Not sure where your roof stands? Try the Roof Age Checker on our [tile underlayment page](/tile-roof-underlayment-replacement/#roof-age), or book a [free inspection](/free-inspection/).
+> Not sure where your roof stands? Try the Roof Age Checker on our [tile underlayment page](/tile-roof-underlayment-replacement/#roof-age), or get a [free estimate](/free-estimate/).

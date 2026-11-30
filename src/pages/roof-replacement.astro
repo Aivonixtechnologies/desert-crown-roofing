@@ -9,7 +9,7 @@ import { site, estimate } from '../data/site';
 const faq = [
   {
     q: 'How much does a roof replacement cost in Arizona?',
-    a: 'It depends on roof size, pitch, material and how much decking needs replacing. Shingle roofs cost the least, tile and standing seam metal cost more but last much longer. We give you an itemized written quote after a free inspection, with material options side by side.',
+    a: 'It depends on roof size, pitch, material and how much decking needs replacing. Shingle roofs cost the least, tile and standing seam metal cost more but last much longer. We give you an itemized written quote after a free estimate, with material options side by side.',
   },
   {
     q: 'How long does a roof replacement take?',
@@ -69,7 +69,7 @@ const types = [
   name="Roof Replacement"
   serviceType="Residential roof replacement: tile, metal, shingle and foam"
   metaTitle="Roof Replacement in Arizona | Tile & Metal | Desert Crown"
-  metaDescription={`Tile, metal, shingle and foam roof replacement across Arizona. ${site.yearsExperience} years of experience, ${site.warrantyYears}-year workmanship warranty, ${site.roc}. Free inspection.`}
+  metaDescription={`Tile, metal, shingle and foam roof replacement across Arizona. ${site.yearsExperience} years of experience, ${site.warrantyYears}-year workmanship warranty, ${site.roc}. Free estimate.`}
   h1="Roof Replacement in"
   intro="Tile, metal, shingle and foam roofs, torn off to the deck and rebuilt for 115° summers and monsoon storms. One crew, one written quote, and a warranty in your name."
   heroImg={heroImg}
@@ -111,7 +111,7 @@ const types = [
     img: processImg,
     imgAlt: 'New shingle roof with ridge vent installed by our crew',
     steps: [
-      { t: 'Free inspection and quote', d: 'We inspect the roof and attic, take photos, and give you an itemized quote with material options side by side.' },
+      { t: 'Free estimate and quote', d: 'We inspect the roof and attic, take photos, and give you an itemized quote with material options side by side.' },
       { t: 'Permits and HOA', d: 'We pull the city permit and prepare the material and color details your HOA needs.' },
       { t: 'Protect and tear off', d: 'Tarps over landscaping and walls, then we tear off to the deck and haul debris away daily.' },
       { t: 'Deck, underlayment, flashing', d: 'Damaged decking is replaced and photographed. New high-temperature underlayment, drip edge, valleys and flashings go on.' },
@@ -165,9 +165,9 @@ const types = [
       <div class="max-w-3xl">
         <p class="eyebrow">Instant estimate</p>
         <h2 class="h-section mt-3">What will a new roof cost?</h2>
-        <p class="lede mt-5">A ballpark range in seconds. Your free inspection and written quote give the real number.</p>
+        <p class="lede mt-5">A ballpark range in seconds. Your free estimate and written quote give the real number.</p>
       </div>
-      <div class="mt-10"><InstantEstimate client:visible types={estimate.types} minJob={estimate.minJob} sample={estimate.sample} ctaHref="#inspection" /></div>
+      <div class="mt-10"><InstantEstimate client:visible types={estimate.types} minJob={estimate.minJob} sample={estimate.sample} ctaHref="#estimate" /></div>
     </div>
   </section>
 </ServicePage>

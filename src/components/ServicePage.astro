@@ -93,8 +93,8 @@ const related = services.filter((s) => p.related.includes(s.slug));
           ))}
         </dl>
       </div>
-      <div id="inspection" class="scroll-mt-28 lg:justify-self-end">
-        <div class="w-full lg:w-[420px]"><LeadForm client:idle idPrefix={p.slug} heading={p.formHeading} defaultRoof={p.formRoof} compact /></div>
+      <div id="estimate" class="scroll-mt-28 lg:justify-self-end">
+        <div class="w-full lg:w-[420px]"><LeadForm client:idle idPrefix={p.slug} heading={p.formHeading} defaultService={p.slug} compact /></div>
       </div>
     </div>
   </section>
@@ -135,7 +135,7 @@ const related = services.filter((s) => p.related.includes(s.slug));
             </li>
           ))}
         </ol>
-        <a href="#inspection" class="btn-primary relative mt-8 w-full sm:w-auto">Seeing any of these? Book a free inspection</a>
+        <a href="#estimate" class="btn-primary relative mt-8 w-full sm:w-auto">Seeing any of these? Get a free estimate</a>
       </div>
     </div>
   </section>

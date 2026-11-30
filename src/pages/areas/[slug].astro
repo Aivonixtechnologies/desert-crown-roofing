@@ -85,8 +85,8 @@ const nearby = c.nearby.map((n) => ({ city: n, href: cityHref(n) })).filter((n) 
           ))}
         </dl>
       </div>
-      <div id="inspection" class="scroll-mt-28 lg:justify-self-end">
-        <div class="w-full lg:w-[420px]"><LeadForm client:idle idPrefix={c.slug} heading={`Free roof inspection in ${c.city}`} compact /></div>
+      <div id="estimate" class="scroll-mt-28 lg:justify-self-end">
+        <div class="w-full lg:w-[420px]"><LeadForm client:idle idPrefix={c.slug} defaultLocation={c.city}heading={`Free roof estimate in ${c.city}`} compact /></div>
       </div>
     </div>
   </section>

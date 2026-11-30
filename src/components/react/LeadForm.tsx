@@ -1,9 +1,23 @@
 import { useState, type FormEvent } from 'react';
-import { site } from '../../data/site';
+import { site, services, cityPages } from '../../data/site';
 
-type Props = { idPrefix: string; heading?: string; dark?: boolean; compact?: boolean; defaultRoof?: string };
+type Props = {
+  idPrefix: string;
+  heading?: string;
+  compact?: boolean;
+  defaultService?: string; // service slug to pre-select
+  defaultLocation?: string; // city name to pre-select
+  bare?: boolean; // no card or heading, for use inside the pop-up
+  onSent?: () => void;
+};
 
-const roofTypes = ['Tile', 'Metal', 'Shingle', 'Foam / flat', 'Not sure'];
+const OTHER_CITY = 'Other Arizona city';
+const NOT_SURE = 'Not sure yet';
+const locations = [...cityPages.map((c) => c.city), OTHER_CITY];
+const serviceNames = [...services.map((s) => s.title), NOT_SURE];
+
+const live = !!site.emailjs.serviceId;
+export const LEAD_SENT_KEY = 'dc-lead-sent';
 
 function formatPhone(v: string) {
   const d = v.replace(/\D/g, '').slice(0, 10);
@@ -12,37 +26,50 @@ function formatPhone(v: string) {
   return `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}`;
 }
 
-const live = !!site.emailjs.serviceId;
-
-// Arizona ZIP codes run 85001–86556.
-const isArizonaZip = (z: string) => /^\d{5}$/.test(z) && +z >= 85001 && +z <= 86556;
+const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 
 function track(event: string, data: Record<string, unknown>) {
   const w = window as unknown as { dataLayer?: unknown[] };
   (w.dataLayer = w.dataLayer || []).push({ event, ...data });
 }
 
-export default function LeadForm({ idPrefix, heading = 'Book your free roof inspection', compact = false, defaultRoof = 'Tile' }: Props) {
-  const [roof, setRoof] = useState(roofTypes.includes(defaultRoof) ? defaultRoof : 'Tile');
-  const [zip, setZip] = useState('');
+type Errors = { first?: string; phone?: string; email?: string; location?: string; service?: string; send?: string };
+
+export default function LeadForm({ idPrefix, heading = 'Get your free estimate', compact = false, defaultService, defaultLocation, bare = false, onSent }: Props) {
+  const preService = services.find((s) => s.slug === defaultService)?.title ?? '';
+  const preLocation = defaultLocation && locations.includes(defaultLocation) ? defaultLocation : '';
+  const [first, setFirst] = useState('');
+  const [last, setLast] = useState('');
   const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
+  const [location, setLocation] = useState(preLocation);
+  const [service, setService] = useState(preService);
+  const [message, setMessage] = useState('');
   const [hp, setHp] = useState(''); // honeypot
-  const [errors, setErrors] = useState<{ zip?: string; phone?: string; send?: string }>({});
+  const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle');
+
+  function markSent() {
+    try { sessionStorage.setItem(LEAD_SENT_KEY, '1'); } catch { /* storage blocked */ }
+    setStatus('sent');
+    onSent?.();
+  }
 
   async function submit(e: FormEvent) {
     e.preventDefault();
-    const next: typeof errors = {};
-    if (!/^\d{5}$/.test(zip)) next.zip = 'Enter your 5-digit ZIP code.';
-    else if (!isArizonaZip(zip)) next.zip = 'That ZIP is outside Arizona. We only serve Arizona homes.';
+    const next: Errors = {};
+    if (!first.trim()) next.first = 'Enter your first name.';
     if (phone.replace(/\D/g, '').length !== 10) next.phone = 'Enter a 10-digit phone number.';
+    if (email.trim() && !isEmail(email.trim())) next.email = 'Check your email address, or leave it blank.';
+    if (!location) next.location = 'Choose your city.';
+    if (!service) next.service = 'Choose the service you need.';
     setErrors(next);
     if (Object.keys(next).length > 0) return;
 
     const page = window.location.pathname;
     // Bots fill the hidden field: show success but send nothing, so they don't use up the email quota.
     if (!live || hp) {
-      setStatus('sent');
+      markSent();
       return;
     }
     setStatus('sending');
@@ -58,9 +85,14 @@ export default function LeadForm({ idPrefix, heading = 'Book your free roof insp
           template_id: templateId,
           user_id: publicKey,
           template_params: {
+            first_name: first.trim(),
+            last_name: last.trim() || '-',
             phone,
-            roof,
-            zip,
+            email: email.trim() || 'Not given',
+            reply_to: email.trim() || site.email,
+            location,
+            service,
+            message: message.trim() || 'No message',
             page: window.location.origin + page,
             referrer: document.referrer || 'Direct visit',
             utm: utm || 'None',
@@ -69,8 +101,8 @@ export default function LeadForm({ idPrefix, heading = 'Book your free roof insp
         }),
       });
       if (!res.ok) throw new Error(String(res.status));
-      track('generate_lead', { form: idPrefix, roof_type: roof, page });
-      setStatus('sent');
+      track('generate_lead', { form: idPrefix, service, location, page });
+      markSent();
     } catch {
       setStatus('idle');
       setErrors({ send: `Sorry, that didn't go through. Please call us at ${site.phone}.` });
@@ -82,68 +114,93 @@ export default function LeadForm({ idPrefix, heading = 'Book your free roof insp
       <div className="rounded-xl bg-white p-7 text-ink shadow-2xl ring-1 ring-black/5" role="status">
         <p className="font-display text-[28px] font-bold leading-tight text-night">Request received</p>
         <p className="mt-3 text-[16px] text-muted">
-          Thanks. A roofing specialist will call {phone} within one business hour to set up your free inspection.
+          Thanks{first.trim() ? `, ${first.trim()}` : ''}. A roofing specialist will call {phone} within one business hour to set up your free estimate.
         </p>
         {!live && (
           <p className="mt-4 rounded-md bg-sand px-3 py-2 text-[13.5px] text-muted">
             Preview note: on the live site this request is emailed to the office instantly.
           </p>
         )}
-        <button type="button" onClick={() => setStatus('idle')} className="mt-5 font-display text-[17px] font-semibold text-copper-dark underline underline-offset-4">
-          Send another request
-        </button>
       </div>
     );
   }
 
-  const field = `mt-1.5 block w-full rounded-md border border-line bg-white px-3.5 ${compact ? 'py-2.5' : 'py-3'} text-[17px] text-ink placeholder:text-[#8A8F9A] focus:border-copper focus:outline-none focus:ring-2 focus:ring-copper/30`;
+  const pad = compact ? 'py-2.5' : 'py-3';
+  const box = (bad?: string) =>
+    `block w-full rounded-md border bg-white px-3.5 ${pad} text-[16.5px] text-ink placeholder:text-[#6B7180] focus:border-copper focus:outline-none focus:ring-2 focus:ring-copper/30 ${bad ? 'border-alert' : 'border-line'}`;
+  const select = (bad?: string, empty?: boolean) =>
+    `${box(bad)} appearance-none bg-[url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%2317223A'%3E%3Cpath d='M5 7l5 6 5-6z'/%3E%3C/svg%3E")] bg-[length:16px] bg-[right_8px_center] bg-no-repeat !pr-7 ${empty ? '!text-[#6B7180]' : ''}`;
+  const id = (f: string) => `${idPrefix}-${f}`;
+  const err = (f: keyof Errors) => (errors[f] ? id(`${f}-err`) : undefined);
+  const errorList = (['first', 'phone', 'email', 'location', 'service', 'send'] as const).filter((k) => errors[k]);
 
   return (
-    <form onSubmit={submit} noValidate className={`relative rounded-xl bg-white text-ink shadow-2xl ring-1 ring-black/5 ${compact ? 'p-5 sm:p-6' : 'p-6 sm:p-7'}`}>
-      <p className={`font-display font-bold leading-tight text-night ${compact ? 'text-[24px]' : 'text-[27px]'}`}>{heading}</p>
-      <p className="mt-1 text-[15px] text-muted">Takes 20 seconds. No obligation.</p>
+    <form onSubmit={submit} noValidate className={bare ? 'relative text-ink' : `relative rounded-xl bg-white text-ink shadow-2xl ring-1 ring-black/5 ${compact ? 'p-5 sm:p-6' : 'p-6 sm:p-7'}`}>
+      {!bare && (
+        <>
+          <p className={`font-display font-bold leading-tight text-night ${compact ? 'text-[24px]' : 'text-[27px]'}`}>{heading}</p>
+          <p className="mt-1 text-[15px] text-muted">No obligation. We call back within 1 business hour.</p>
+        </>
+      )}
 
-      <fieldset className={compact ? 'mt-4' : 'mt-5'}>
-        <legend className="text-[15px] font-semibold text-night">Roof type</legend>
-        <div className={compact ? 'mt-2 flex flex-wrap gap-1.5' : 'mt-2 grid grid-cols-2 gap-2'}>
-          {roofTypes.map((t) => (
-            <label key={t} className={`${compact ? 'rounded-full px-3.5 py-1.5 text-[14.5px]' : `${t === 'Not sure' ? 'col-span-2 ' : ''}rounded-md px-2 py-2.5 text-[15.5px]`} flex cursor-pointer items-center justify-center border font-medium transition-colors ${roof === t ? 'border-night bg-night text-white' : 'border-line bg-white text-ink hover:border-night/40'}`}>
-              <input type="radio" name={`${idPrefix}-roof`} value={t} checked={roof === t} onChange={() => setRoof(t)} className="sr-only" />
-              {t}
-            </label>
-          ))}
-        </div>
-      </fieldset>
-
-      <div className={`grid gap-3 sm:grid-cols-[0.8fr_1.2fr] ${compact ? 'mt-3' : 'mt-4 sm:gap-4'}`}>
-        <label htmlFor={`${idPrefix}-zip`} className="block text-[15px] font-semibold text-night">
-          ZIP code
-          <input id={`${idPrefix}-zip`} inputMode="numeric" autoComplete="postal-code" placeholder="85001" maxLength={5} value={zip}
-            onInput={(e) => setZip(e.currentTarget.value.replace(/\D/g, ''))} aria-invalid={!!errors.zip} aria-describedby={`${idPrefix}-zip-err`} className={field} />
+      <div className={`grid grid-cols-1 gap-2.5 sm:grid-cols-2 ${bare ? '' : compact ? 'mt-4' : 'mt-5 sm:gap-3'}`}>
+        <label htmlFor={id('first')} className="block">
+          <span className="sr-only">First name (required)</span>
+          <input id={id('first')} autoComplete="given-name" placeholder="First Name *" value={first} onInput={(e) => setFirst(e.currentTarget.value)}
+            aria-invalid={!!errors.first} aria-describedby={err('first')} className={box(errors.first)} />
         </label>
-        <label htmlFor={`${idPrefix}-phone`} className="block text-[15px] font-semibold text-night">
-          Mobile phone
-          <input id={`${idPrefix}-phone`} type="tel" autoComplete="tel" placeholder="(602) 000-0000" value={phone}
-            onInput={(e) => setPhone(formatPhone(e.currentTarget.value))} aria-invalid={!!errors.phone} aria-describedby={`${idPrefix}-phone-err`} className={field} />
+        <label htmlFor={id('last')} className="block">
+          <span className="sr-only">Last name</span>
+          <input id={id('last')} autoComplete="family-name" placeholder="Last Name" value={last} onInput={(e) => setLast(e.currentTarget.value)} className={box()} />
+        </label>
+        <label htmlFor={id('phone')} className="block">
+          <span className="sr-only">Phone (required)</span>
+          <input id={id('phone')} type="tel" autoComplete="tel" placeholder="Phone *" value={phone} onInput={(e) => setPhone(formatPhone(e.currentTarget.value))}
+            aria-invalid={!!errors.phone} aria-describedby={err('phone')} className={box(errors.phone)} />
+        </label>
+        <label htmlFor={id('email')} className="block">
+          <span className="sr-only">Email</span>
+          <input id={id('email')} type="email" autoComplete="email" placeholder="Email" value={email} onInput={(e) => setEmail(e.currentTarget.value)}
+            aria-invalid={!!errors.email} aria-describedby={err('email')} className={box(errors.email)} />
+        </label>
+        <label htmlFor={id('location')} className="block">
+          <span className="sr-only">Location (required)</span>
+          <select id={id('location')} value={location} onChange={(e) => setLocation(e.currentTarget.value)}
+            aria-invalid={!!errors.location} aria-describedby={err('location')} className={select(errors.location, !location)}>
+            <option value="" disabled>Choose Location *</option>
+            {locations.map((l) => <option key={l} value={l}>{l}</option>)}
+          </select>
+        </label>
+        <label htmlFor={id('service')} className="block">
+          <span className="sr-only">Service (required)</span>
+          <select id={id('service')} value={service} onChange={(e) => setService(e.currentTarget.value)}
+            aria-invalid={!!errors.service} aria-describedby={err('service')} className={select(errors.service, !service)}>
+            <option value="" disabled>Which Service? *</option>
+            {serviceNames.map((s) => <option key={s} value={s}>{s}</option>)}
+          </select>
+        </label>
+        <label htmlFor={id('message')} className="block sm:col-span-2">
+          <span className="sr-only">Message</span>
+          <textarea id={id('message')} rows={compact ? 2 : 3} placeholder="Leave a Message" value={message} onInput={(e) => setMessage(e.currentTarget.value)}
+            className={`${box()} resize-y`} />
         </label>
       </div>
+
       {/* Honeypot: hidden from people and screen readers, bots fill it in */}
       <div aria-hidden="true" className="absolute -left-[9999px] top-0 h-px w-px overflow-hidden">
         <label>Website<input tabIndex={-1} autoComplete="off" value={hp} onInput={(e) => setHp(e.currentTarget.value)} /></label>
       </div>
-      {(errors.zip || errors.phone || errors.send) && (
+      {errorList.length > 0 && (
         <div className="mt-3 space-y-1 text-[14.5px] font-medium text-alert" role="alert">
-          {errors.zip && <p id={`${idPrefix}-zip-err`}>{errors.zip}</p>}
-          {errors.phone && <p id={`${idPrefix}-phone-err`}>{errors.phone}</p>}
-          {errors.send && <p>{errors.send}</p>}
+          {errorList.map((k) => <p key={k} id={id(`${k}-err`)}>{errors[k]}</p>)}
         </div>
       )}
 
       <button type="submit" disabled={status === 'sending'} className={`flex w-full items-center justify-center gap-2 rounded-md bg-copper-dark px-6 font-display font-semibold tracking-[0.02em] text-white transition-colors hover:bg-[#8A4216] disabled:opacity-70 ${compact ? 'mt-4 py-3.5 text-[19px]' : 'mt-5 py-4 text-[20px]'}`}>
-        {status === 'sending' ? 'Sending…' : 'Book My Free Inspection'}
+        {status === 'sending' ? 'Sending…' : 'Get My Free Estimate'}
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
       </button>
-      <p className="mt-3 text-center text-[13.5px] text-muted">We call back within 1 business hour. No spam, ever.</p>
+      <p className="mt-3 text-center text-[13.5px] text-muted">* Required. No spam, ever.</p>
     </form>
   );
 }

@@ -41,5 +41,5 @@ export const nav: NavItem[] = [
     ],
   },
   { label: 'About', href: '/about/' },
-  { label: 'Contact', href: '/free-inspection/' },
+  { label: 'Contact', href: '/free-estimate/' },
 ];

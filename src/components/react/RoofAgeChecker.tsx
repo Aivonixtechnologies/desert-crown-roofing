@@ -98,8 +98,8 @@ export default function RoofAgeChecker({ initialType = 'tile' as RoofType, initi
         </div>
 
         <p className="mt-5 text-[16.5px] leading-relaxed text-ink">{msg}</p>
-        <a href="#inspection" className="mt-6 inline-flex items-center gap-2 font-display text-[19px] font-semibold text-copper-dark hover:text-[#9C4D1C]">
-          Get a free inspection with photos
+        <a href="#estimate" className="mt-6 inline-flex items-center gap-2 font-display text-[19px] font-semibold text-copper-dark hover:text-[#9C4D1C]">
+          Get a free estimate with photos
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
         </a>
         <p className="mt-4 text-[13px] text-muted">General guidance for Arizona roofs. An inspection is the only way to know your roof's real condition.</p>

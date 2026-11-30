@@ -13,5 +13,5 @@ export default defineConfig({
   integrations: [preact({ compat: true }), sitemap({ filter: (page) => !['/reviews/', '/projects/'].some((p) => page.endsWith(p)) })],
   vite: { plugins: [tailwindcss()] },
   build: { inlineStylesheets: 'always' },
-  redirects: { '/areas/': '/service-areas/' },
+  redirects: { '/areas/': '/service-areas/', '/free-inspection/': '/free-estimate/' },
 });

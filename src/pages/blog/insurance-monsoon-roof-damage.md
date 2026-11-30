@@ -56,4 +56,4 @@ This is the hard part in Arizona: many monsoon leaks actually come through [worn
 
 A roofer can document damage your adjuster might miss, separate storm damage from old wear honestly, and give an itemized estimate. A good roofer will tell you plainly when damage looks like age rather than the storm. That saves you a denied claim.
 
-> Storm hit your roof? Learn about our [monsoon and storm damage service](/monsoon-storm-damage/) or book a [free inspection](/free-inspection/).
+> Storm hit your roof? Learn about our [monsoon and storm damage service](/monsoon-storm-damage/) or get a [free estimate](/free-estimate/).

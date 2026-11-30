@@ -57,4 +57,4 @@ The go-to for flat roofs on Santa Fe and Pueblo-style homes. Foam insulates the 
 
 **Best for:** flat and low-slope roofs, homes with high cooling bills.
 
-> Choosing between options? Our [free inspection](/free-inspection/) includes a written quote with materials side by side, and our [cost guide](/blog/roof-replacement-cost-phoenix/) shows typical price ranges.
+> Choosing between options? Our [free estimate](/free-estimate/) includes a written quote with materials side by side, and our [cost guide](/blog/roof-replacement-cost-phoenix/) shows typical price ranges.

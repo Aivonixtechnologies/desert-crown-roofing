@@ -52,7 +52,7 @@ const work = [
 ];
 
 const steps = [
-  { t: 'Free inspection', d: 'A roofer checks the roof and the attic, and photographs everything.', icon: 'inspect' },
+  { t: 'Free estimate', d: 'A roofer checks the roof and the attic, and photographs everything.', icon: 'inspect' },
   { t: 'Photo report', d: 'You see what we saw, with a plain-English summary of what can wait and what can’t.', icon: 'camera' },
   { t: 'Written quote', d: 'Itemized, with material options side by side. No “sign today” pricing.', icon: 'doc' },
   { t: 'Build and warranty', d: `Permits handled, clean-up every day, and your ${site.warrantyYears}-year warranty in writing.`, icon: 'shield' },
@@ -60,7 +60,7 @@ const steps = [
 ---
 <Base
   title="Roof Replacement & Repair in Arizona | Desert Crown Roofing"
-  description={`Licensed Arizona roofer for tile, metal, shingle and foam roof replacement and repair. ${site.yearsExperience} years of experience, ${site.warrantyYears}-year warranty. Free inspection.`}
+  description={`Licensed Arizona roofer for tile, metal, shingle and foam roof replacement and repair. ${site.yearsExperience} years of experience, ${site.warrantyYears}-year warranty. Free estimate.`}
   schema={[faqSchema(homeFaq)]}
 >
   <!-- HERO: full-bleed Phoenix photo, sized to fit one screen -->
@@ -80,7 +80,7 @@ const steps = [
           Most Arizona roof leaks start under the tiles, not on them. We find the real cause, show you photos, and fix it right, with a {site.warrantyYears}-year workmanship warranty.
         </p>
         <div class="mt-7 flex flex-col gap-3 sm:flex-row">
-          <a href="#inspection" class="btn-primary">Book a free inspection</a>
+          <a href="#estimate" class="btn-primary">Get a free estimate</a>
           <a href="/roof-cost-calculator/" class="btn-ghost">Price my roof</a>
         </div>
         <ul class="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-[15.5px] text-white/85">
@@ -89,7 +89,7 @@ const steps = [
           <li class="flex items-center gap-2"><Icon name="check" class="h-5 w-5 text-copper-light" />Free photo report</li>
         </ul>
       </div>
-      <div id="inspection" class="scroll-mt-28 lg:justify-self-end">
+      <div id="estimate" class="scroll-mt-28 lg:justify-self-end">
         <div class="w-full lg:w-[420px]"><LeadForm client:idle idPrefix="hero" compact /></div>
       </div>
     </div>
@@ -173,7 +173,7 @@ const steps = [
       <div class="lg:sticky lg:top-32 lg:h-fit">
         <h2 class="text-[40px] font-bold sm:text-[52px]">Every roof Arizona homes are built with</h2>
         <p class="lede mt-5">One crew for tile, metal, shingle and foam, from a single cracked tile to a full replacement.</p>
-        <a href="/free-inspection/" class="btn-primary mt-8">Book a free inspection</a>
+        <a href="/free-estimate/" class="btn-primary mt-8">Get a free estimate</a>
       </div>
       <ul class="border-t border-line">
         {services.map((s) => (

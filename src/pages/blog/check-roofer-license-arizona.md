@@ -65,4 +65,4 @@ A general contractor license can also cover roofing as part of a larger project,
 
 Desert Crown Roofing LLC is licensed by the Arizona Registrar of Contractors, **ROC #369258**, a CR-42 dual roofing license. We encourage every homeowner to [look it up](https://azroc.gov/) before hiring us or anyone else. [Learn more about us](/about/).
 
-> Ready for an honest look at your roof? Book a [free inspection](/free-inspection/).
+> Ready for an honest look at your roof? Get a [free estimate](/free-estimate/).

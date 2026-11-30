@@ -19,7 +19,7 @@ export const GET: APIRoute = () => {
     `- License: Arizona Registrar of Contractors ${site.roc} (CR-42). Verify at https://azroc.gov/`,
     `- Experience: ${site.yearsExperience} years of roofing experience`,
     `- Warranty: ${site.warrantyYears}-year workmanship warranty plus manufacturer warranty, in writing`,
-    '- Free roof inspection with a photo report and an itemized written quote',
+    '- Free roof estimate with a photo report and an itemized written quote',
     `- Financing: ${site.financingLive ? 'monthly payment plans available for qualified homeowners' : 'payment plans being set up; ask during the inspection'}`,
     `- Phone: ${site.phone} · Email: ${site.email} · Hours: ${site.hours}`,
     `- Service area: ${areas.flatMap((a) => a.cities).join(', ')}, Arizona`,
@@ -42,7 +42,7 @@ export const GET: APIRoute = () => {
     `- [Warranty](${u('/warranty/')})`,
     `- [Financing](${u('/financing/')})`,
     `- [FAQ](${u('/faq/')})`,
-    `- [Free inspection / contact](${u('/free-inspection/')})`,
+    `- [Free estimate / contact](${u('/free-estimate/')})`,
     `- [Roof cost calculator](${u('/roof-cost-calculator/')})`,
     '',
   ];

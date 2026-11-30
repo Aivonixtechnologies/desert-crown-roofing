@@ -56,4 +56,4 @@ Book a professional inspection if:
 
 If a storm damages your roof, protect the inside of the home first, take photos from the ground, and call for tarping. Our guide on [insurance and monsoon damage](/blog/insurance-monsoon-roof-damage/) explains the next steps.
 
-> Get ahead of the season with a [free roof inspection](/free-inspection/). You get photos and a plain-English report of what needs attention before the storms.
+> Get ahead of the season with a [free roof estimate](/free-estimate/). You get photos and a plain-English report of what needs attention before the storms.

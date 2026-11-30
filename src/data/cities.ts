@@ -24,7 +24,7 @@ export const cities: City[] = [
     city: 'Phoenix',
     slug: 'phoenix-az',
     img: 'ahwatukee',
-    metaDescription: 'Roof replacement and repair in Phoenix, AZ: tile underlayment, flat and foam roofs, shingle and metal. Licensed, 10-year warranty, free inspection with photos.',
+    metaDescription: 'Roof replacement and repair in Phoenix, AZ: tile underlayment, flat and foam roofs, shingle and metal. Licensed, 10-year warranty, free estimate with photos.',
     intro: 'From mid-century ranch homes in Arcadia and central Phoenix to tile-roofed subdivisions in Ahwatukee and North Phoenix, we repair and replace every roof type Phoenix homes are built with.',
     quick: {
       q: 'What roof types are most common in Phoenix?',
@@ -66,7 +66,7 @@ export const cities: City[] = [
     city: 'Scottsdale',
     slug: 'scottsdale-az',
     img: 'scottsdale',
-    metaDescription: 'Scottsdale roofing: foam and flat roofs on Santa Fe homes, tile and clay roofs in North Scottsdale, HOA approvals handled. Free inspection with photos.',
+    metaDescription: 'Scottsdale roofing: foam and flat roofs on Santa Fe homes, tile and clay roofs in North Scottsdale, HOA approvals handled. Free estimate with photos.',
     intro: 'Santa Fe flat roofs in central and south Scottsdale, tile and clay roofs in the master-planned communities to the north, and the HOA approvals that come with them.',
     quick: {
       q: 'What roofs need the most care in Scottsdale?',
@@ -108,7 +108,7 @@ export const cities: City[] = [
     city: 'Mesa',
     slug: 'mesa-az',
     img: 'mesa',
-    metaDescription: 'Mesa, AZ roof replacement and repair: tile underlayment, shingle, flat and metal roofs for central and east Mesa homes. Licensed, free inspection with photos.',
+    metaDescription: 'Mesa, AZ roof replacement and repair: tile underlayment, shingle, flat and metal roofs for central and east Mesa homes. Licensed, free estimate with photos.',
     intro: 'Arizona’s third-largest city, with everything from 1970s shingle and flat-roof homes in central Mesa to newer tile-roofed communities in east Mesa.',
     quick: {
       q: 'What are the most common roof problems in Mesa?',
@@ -149,11 +149,11 @@ export const cities: City[] = [
     city: 'Gilbert',
     slug: 'gilbert-az',
     img: 'gilbert',
-    metaDescription: 'Gilbert, AZ tile roof experts. Many 1990s–2000s Gilbert roofs need new underlayment now. Tile, metal and shingle roofs, HOA approvals handled. Free inspection.',
+    metaDescription: 'Gilbert, AZ tile roof experts. Many 1990s–2000s Gilbert roofs need new underlayment now. Tile, metal and shingle roofs, HOA approvals handled. Free estimate.',
     intro: 'Most Gilbert homes were built during the 1990s and 2000s boom, which means thousands of tile roofs now have underlayment at or past its Arizona lifespan.',
     quick: {
       q: 'Does my Gilbert tile roof need new underlayment?',
-      a: 'If your Gilbert home was built in the 1990s or 2000s and the roof has never been re-laid, the felt underlayment is likely 20 or more years old, past the 15 to 20 years it typically lasts in Arizona. The tiles usually still look fine. A free inspection checks the underlayment from the attic and under a few lifted tiles.',
+      a: 'If your Gilbert home was built in the 1990s or 2000s and the roof has never been re-laid, the felt underlayment is likely 20 or more years old, past the 15 to 20 years it typically lasts in Arizona. The tiles usually still look fine. A free estimate checks the underlayment from the attic and under a few lifted tiles.',
     },
     facts: [
       { k: 'Built mostly', v: '1990s–2000s' },
@@ -190,7 +190,7 @@ export const cities: City[] = [
     city: 'Chandler',
     slug: 'chandler-az',
     img: 'chandler',
-    metaDescription: 'Chandler, AZ roofing: tile underlayment replacement, roof repair and replacement for Ocotillo, Fulton Ranch and west Chandler homes. Licensed, free inspection.',
+    metaDescription: 'Chandler, AZ roofing: tile underlayment replacement, roof repair and replacement for Ocotillo, Fulton Ranch and west Chandler homes. Licensed, free estimate.',
     intro: 'Chandler grew fast in the 1990s and 2000s, so most of its tile roofs are reaching the age where the underlayment fails.',
     quick: {
       q: 'How long do tile roofs last in Chandler?',
@@ -231,7 +231,7 @@ export const cities: City[] = [
     city: 'Tempe',
     slug: 'tempe-az',
     img: 'tempe',
-    metaDescription: 'Tempe, AZ roofing for older homes and rentals: flat and foam roofs, shingle and tile replacement, leak repair. Licensed, 10-year warranty, free inspection.',
+    metaDescription: 'Tempe, AZ roofing for older homes and rentals: flat and foam roofs, shingle and tile replacement, leak repair. Licensed, 10-year warranty, free estimate.',
     intro: 'Tempe has some of the Valley’s older housing, with many 1960s to 1980s homes, flat roof sections, and a large share of rental properties.',
     quick: {
       q: 'What roof problems are common in Tempe homes?',
@@ -271,7 +271,7 @@ export const cities: City[] = [
     city: 'Glendale',
     slug: 'glendale-az',
     img: 'valley',
-    metaDescription: 'Glendale, AZ roof replacement and repair: older shingle and flat roofs, Arrowhead Ranch tile roofs, monsoon damage. Licensed, free inspection with photos.',
+    metaDescription: 'Glendale, AZ roof replacement and repair: older shingle and flat roofs, Arrowhead Ranch tile roofs, monsoon damage. Licensed, free estimate with photos.',
     intro: 'From mid-century homes near downtown Glendale to tile roofs in Arrowhead Ranch, Glendale roofs span decades of West Valley building.',
     quick: {
       q: 'What roof work do Glendale homes need most?',
@@ -311,7 +311,7 @@ export const cities: City[] = [
     city: 'Peoria',
     slug: 'peoria-az',
     img: 'peoria',
-    metaDescription: 'Peoria, AZ roofing: tile underlayment and roof replacement for Vistancia, Fletcher Heights and Old Town homes. HOA approvals handled. Free inspection.',
+    metaDescription: 'Peoria, AZ roofing: tile underlayment and roof replacement for Vistancia, Fletcher Heights and Old Town homes. HOA approvals handled. Free estimate.',
     intro: 'Peoria stretches from older neighborhoods near Old Town to master-planned communities like Vistancia near Lake Pleasant, with tile roofs and HOA rules across most of it.',
     quick: {
       q: 'Do Peoria HOAs need to approve a roof replacement?',
@@ -342,7 +342,7 @@ export const cities: City[] = [
     top: ['tile-roof-underlayment-replacement', 'roof-replacement', 'roof-inspection'],
     faq: [
       { q: 'How do I get HOA approval for a new roof in Peoria?', a: 'Your HOA usually needs the product name, color and sometimes a sample. We put the submittal together with you, and work starts once it is approved.' },
-      { q: 'My Peoria home was built in the 2000s. Is the roof due?', a: 'The tiles likely have decades left. The felt underlayment under them usually lasts 15 to 20 years in Arizona, so it may be near the end. A free inspection tells you where it stands.' },
+      { q: 'My Peoria home was built in the 2000s. Is the roof due?', a: 'The tiles likely have decades left. The felt underlayment under them usually lasts 15 to 20 years in Arizona, so it may be near the end. A free estimate tells you where it stands.' },
       { q: 'Do you serve Vistancia and north Peoria?', a: 'Yes. We serve all of Peoria, including Vistancia and the communities near Lake Pleasant.' },
       { q: 'Is a permit required for roof work in Peoria?', a: 'Many re-roof jobs in Peoria need a permit, depending on scope. We check and pull it.' },
     ],
@@ -352,7 +352,7 @@ export const cities: City[] = [
     city: 'Surprise',
     slug: 'surprise-az',
     img: 'surprise',
-    metaDescription: 'Surprise, AZ roofing: 2000s tile roofs now need underlayment checks. Tile, shingle and metal roofs, Sun City Grand and Marley Park. Licensed, free inspection.',
+    metaDescription: 'Surprise, AZ roofing: 2000s tile roofs now need underlayment checks. Tile, shingle and metal roofs, Sun City Grand and Marley Park. Licensed, free estimate.',
     intro: 'Surprise grew into one of the fastest-growing cities in the Valley during the 2000s, and its tile roofs are now reaching their first major maintenance age.',
     quick: {
       q: 'When do Surprise tile roofs need underlayment replacement?',
@@ -393,7 +393,7 @@ export const cities: City[] = [
     city: 'Queen Creek',
     slug: 'queen-creek-az',
     img: 'queencreek',
-    metaDescription: 'Queen Creek, AZ roofing: inspections for newer homes, monsoon damage repair, tile and metal roofs for homes and horse properties. Licensed, free inspection.',
+    metaDescription: 'Queen Creek, AZ roofing: inspections for newer homes, monsoon damage repair, tile and metal roofs for homes and horse properties. Licensed, free estimate.',
     intro: 'One of the Valley’s newest and fastest-growing towns, where most roofs are young but monsoon storms and builder-grade installation still cause leaks.',
     quick: {
       q: 'Do newer Queen Creek roofs need inspections?',
