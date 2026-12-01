@@ -13,7 +13,7 @@ export const site = {
   financingLive: false, // true once a financing partner is live
   social: [] as { name: string; href: string }[], // none yet
   hours: 'Mon–Sat, 7 am – 6 pm',
-  isMockup: true, // true = noindex on every page
+  isMockup: false, // true = noindex on every page
   // EmailJS lead delivery. These IDs are public by design. An empty serviceId puts the form in preview mode.
   emailjs: { serviceId: 'service_d7vxbel', templateId: 'template_dgtil1e', publicKey: 'OTSq5xOIu6K8X7gtJ' },
   googleTagId: 'GTM-T47KN2SL' as string, // Google tag (GA4); analytics loads only when set
