@@ -28,9 +28,10 @@ function formatPhone(v: string) {
 
 const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 
+// Sends a GA4 event through the Google tag (defined in Base.astro when googleTagId is set).
 function track(event: string, data: Record<string, unknown>) {
-  const w = window as unknown as { dataLayer?: unknown[] };
-  (w.dataLayer = w.dataLayer || []).push({ event, ...data });
+  const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+  if (typeof w.gtag === 'function') w.gtag('event', event, data);
 }
 
 type Errors = { first?: string; phone?: string; email?: string; location?: string; service?: string; send?: string };

@@ -50,6 +50,16 @@ const graph = [business, website, ...schema];
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {site.googleTagId && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtm.js?id=${site.googleTagId}`}></script>
+        <script is:inline>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+        </script>
+      </>
+    )}
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -71,25 +81,11 @@ const graph = [business, website, ...schema];
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImage} />
     <script type="application/ld+json" set:html={JSON.stringify(graph)} />
-    {site.ga4Id && (
-      <>
-        <script async src={`https://www.googletagmanager.com/gtag/js?id=${site.ga4Id}`}></script>
-        <script is:inline define:vars={{ id: site.ga4Id }}>
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', id);
-          // Forward custom events pushed by the site (generate_lead, phone_click) to GA4.
-          const push = dataLayer.push.bind(dataLayer);
-          dataLayer.push = (...items) => { items.forEach((o) => { if (o && o.event && !Array.isArray(o) && typeof o === 'object' && !('0' in o)) { const { event, ...p } = o; gtag('event', event, p); } }); return push(...items); };
-        </script>
-      </>
-    )}
     <script is:inline>
       // Track phone taps with the page they came from (PDF: calls + which page they came from).
       document.addEventListener('click', (e) => {
         const a = e.target instanceof Element && e.target.closest('a[href^="tel:"]');
-        if (a) (window.dataLayer = window.dataLayer || []).push({ event: 'phone_click', page: location.pathname });
+        if (a && typeof window.gtag === 'function') window.gtag('event', 'phone_click', { page: location.pathname });
       });
     </script>
   </head>

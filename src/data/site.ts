@@ -16,7 +16,7 @@ export const site = {
   isMockup: true, // true = noindex on every page
   // EmailJS lead delivery. These IDs are public by design. An empty serviceId puts the form in preview mode.
   emailjs: { serviceId: 'service_d7vxbel', templateId: 'template_dgtil1e', publicKey: 'OTSq5xOIu6K8X7gtJ' },
-  ga4Id: '' as string, // e.g. 'G-XXXXXXX'; analytics loads only when set
+  googleTagId: 'GTM-T47KN2SL' as string, // Google tag (GA4); analytics loads only when set
 };
 
 export type Service = {
