@@ -1,0 +1,41 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { photoCredits } from '../data/photoCredits';
+import { breadcrumb } from '../data/schema';
+
+const path = '/photo-credits/';
+---
+<Base
+  title="Photo Credits | Desert Crown Roofing"
+  description="Credits and licenses for the Arizona photos used on the Desert Crown Roofing website, with the author, license and original source of each photo."
+  schema={[breadcrumb('Photo Credits', path)]}
+  noindex
+>
+  <PageHero crumb="Photo Credits" title="Photo credits" intro="Photos of roofing work show our own crew. The Arizona landscape and neighborhood photos below are by other photographers, used under the licenses listed with each one." />
+
+  <section class="py-16 sm:py-20">
+    <div class="container-x">
+      <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {photoCredits.map((c) => (
+          <li class="overflow-hidden rounded-2xl border border-line bg-white">
+            <Picture src={c.img} alt="" widths={[360, 560]} sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" formats={['avif', 'webp']} quality={50} class="aspect-[16/10] w-full object-cover" />
+            <div class="p-5 text-[15.5px] leading-relaxed text-muted">
+              <p class="font-semibold text-night">{c.title}</p>
+              <p class="mt-1">By {c.author}</p>
+              <p>
+                License: {c.licenseUrl ? <a href={c.licenseUrl} rel="license noopener" class="font-medium text-copper-dark underline underline-offset-2">{c.license}</a> : c.license}
+              </p>
+              <p><a href={c.source} rel="noopener" class="font-medium text-copper-dark underline underline-offset-2">View the original on Wikimedia Commons</a></p>
+              <p class="mt-1 text-[14px]">Changes: {c.changes}.</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-10 max-w-3xl text-[15.5px] leading-relaxed text-muted">
+        Our cropped versions of the photos marked CC BY-SA are shared under the same license. If you took one of these photos and would like the credit changed, please contact us.
+      </p>
+    </div>
+  </section>
+</Base>

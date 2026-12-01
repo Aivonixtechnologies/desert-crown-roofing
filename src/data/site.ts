@@ -67,6 +67,3 @@ export const cityHref = (city: string) => {
   const c = cityPages.find((p) => p.city === city);
   return c?.built ? `/areas/${c.slug}/` : undefined;
 };
-
-export const photoCredits =
-  'Roofing job photos: our crew. Arizona photos via Wikimedia Commons: Hunter Trick (CC BY-SA 4.0), Chris J (CC BY-SA 2.0), Ken Bosma (CC BY 2.0), Alan Stark (CC BY-SA 2.0), Quintin Soloviev (CC BY 4.0), Beyond My Ken (CC BY-SA 4.0), Tony the Marine (CC BY-SA 3.0), RandomMainstream (CC0), Ixnayonthetimmay (CC BY 3.0), Eustress (public domain), Mwinog2777 (CC BY-SA 4.0), Sean1sposato (CC BY-SA 4.0), W.carter (CC0), and NIOSH (public domain).';
