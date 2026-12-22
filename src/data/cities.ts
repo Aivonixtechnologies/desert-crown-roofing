@@ -155,7 +155,7 @@ export const cities: City[] = [
     ],
     sources: [
       { label: 'City of Mesa residential construction FAQ', href: 'https://www.mesaaz.gov/Business-Development/Development-Services/Building-Permit-Plan-Review/Residential-Construction/Residential-Construction-FAQ' },
-      { label: 'Las Sendas: modify my home', href: 'https://www.mylassendas.org/modify-my-home/' },
+      { label: 'Las Sendas association FAQ', href: 'https://www.mylassendas.org/faq/' },
       { label: 'Dobson Ranch architectural guidelines', href: 'https://dobsonranchhoa.com/members/governing-documents/architectural-guidelines' },
     ],
     top: ['roof-repair', 'tile-roof-underlayment-replacement', 'roof-replacement'],
