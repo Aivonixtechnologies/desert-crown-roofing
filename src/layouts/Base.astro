@@ -36,13 +36,14 @@ const business = {
   logo: `${site.url}/favicon.svg`,
   image: `${site.url}/og-default.jpg`,
   description: `Licensed Arizona roofing contractor (${site.roc}) with ${site.yearsExperience} years of roofing experience: tile, metal, shingle, foam and flat roof replacement, tile underlayment replacement, repairs, inspections and storm damage.`,
-  areaServed: [{ '@type': 'State', name: 'Arizona' }, ...areas.flatMap((a) => a.cities.map((c) => ({ '@type': 'City', name: `${c}, AZ` })))],
+  address: { '@type': 'PostalAddress', addressRegion: 'AZ', addressCountry: 'US' },
+  areaServed: [{ '@type': 'State', name: 'Arizona' },...areas.flatMap((a) => a.cities.map((c) => ({ '@type': 'City', name: `${c}, AZ` })))],
   openingHours: 'Mo-Sa 07:00-18:00',
   hasCredential: { '@type': 'EducationalOccupationalCredential', credentialCategory: 'license', name: `Arizona Registrar of Contractors ${site.roc}`, recognizedBy: { '@type': 'GovernmentOrganization', name: 'Arizona Registrar of Contractors' } },
   ...(site.social.length ? { sameAs: site.social.map((s) => s.href) } : {}),
   knowsAbout: ['Roof replacement', 'Tile roof replacement', 'Metal roofing', 'Tile roof underlayment', 'Spray foam roofing', 'Shingle roofing', 'Commercial roofing', 'Monsoon storm damage'],
 };
-const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site.url}/#website`, url: site.url + '/', name: site.name, publisher: { '@id': `${site.url}/#business` } };
+const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site.url}/#website`, url: site.url + '/', name: site.name, alternateName: [site.legalName, 'desertcrownroofing.com'], publisher: { '@id': `${site.url}/#business` } };
 const graph = [business, website, ...schema];
 ---
 <!doctype html>
