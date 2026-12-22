@@ -14,6 +14,9 @@ export type City = {
   roofs: { heading: string; paragraphs: string[] };
   neighborhoods: { name: string; note: string }[];
   local: string[]; // HOA + permit notes
+  sources?: { label: string; href: string }[]; // official pages behind the local notes
+  repairFirst?: boolean; // title and H1 lead with "Roof Repair"
+  repair?: { heading: string; intro: string; rows: { roof: string; href: string; signs: string; fix: string; replace: string }[] };
   top: string[]; // service slugs to feature
   faq: QA[];
   nearby: string[];
@@ -108,42 +111,65 @@ export const cities: City[] = [
     city: 'Mesa',
     slug: 'mesa-az',
     img: 'mesa',
-    metaDescription: 'Mesa, AZ roof replacement and repair: tile underlayment, shingle, flat and metal roofs for central and east Mesa homes. Licensed, free estimate with photos.',
-    intro: 'Arizona’s third-largest city, with everything from 1970s shingle and flat-roof homes in central Mesa to newer tile-roofed communities in east Mesa.',
+    repairFirst: true,
+    metaDescription: 'Roof repair and replacement in Mesa, AZ: tile, flat, foam and shingle roofs. We find the leak, show you photos and quote in writing. Free estimate.',
+    intro: 'Roof leaks in Mesa depend a lot on where you live: shingle and flat roofs in the older west and center, tile over aging underlayment in the east. We repair what can be saved and replace what can’t.',
     quick: {
-      q: 'What are the most common roof problems in Mesa?',
-      a: 'In Mesa, the most common roof problems are worn underlayment on tile roofs built in the 1980s to 2000s, aging shingle and flat roofs on older central Mesa homes, and monsoon wind damage. Many Mesa tile roofs still have their original felt underlayment, which usually lasts 15 to 20 years in Arizona heat.',
+      q: 'Do I need a roof repair or a new roof in Mesa?',
+      a: 'A repair is usually enough when the damage is in one area and the rest of the roof is sound, such as a few broken tiles, a failed pipe flashing or a cracked spot on a flat roof. Replacement makes more sense when leaks show up in several places, shingles are curling across the roof, or the felt underlayment under a tile roof is past its usual 15 to 20 years in Arizona heat.',
     },
     facts: [
-      { k: 'Common roof', v: 'Tile' },
-      { k: 'Older homes', v: 'Shingle, flat' },
-      { k: 'Permits', v: 'City' },
+      { k: 'West & central', v: 'Shingle, flat' },
+      { k: 'East Mesa', v: 'Tile' },
+      { k: 'Felt life', v: '15–20 yrs' },
     ],
+    repair: {
+      heading: 'Roof repair in Mesa, by roof type',
+      intro: 'The same ceiling stain can mean four different repairs. Here is what usually fails on each kind of Mesa roof, how it gets fixed, and when a repair stops making sense.',
+      rows: [
+        { roof: 'Tile', href: '/tile-roof-underlayment-replacement/', signs: 'Slipped or cracked tiles, stains after monsoon rain', fix: 'Replace broken tiles, clear the valley, patch the underlayment and flashing in that area', replace: 'Leaks in several areas, or original felt that is 15 to 20 years old. The tiles can often be reused.' },
+        { roof: 'Flat & foam', href: '/foam-flat-roofing/', signs: 'Standing water, blisters, cracked coating, leaks near a parapet or drain', fix: 'Cut out wet foam, refill it, reseal around scuppers and drains, then recoat', replace: 'Foam or decking is wet across large areas' },
+        { roof: 'Shingle', href: '/shingle-roofing/', signs: 'Missing shingles after wind, bare spots, granules in the gutter', fix: 'Replace the damaged shingles and reseal the flashing around pipes and vents', replace: 'Curling or bald shingles across the roof, or a roof of about 18 years or more' },
+        { roof: 'Metal', href: '/metal-roof-replacement/', signs: 'Loose fasteners, open seams, rust at cut edges', fix: 'Replace fasteners, then reseal seams and flashing', replace: 'Rust-through or panels bent by wind' },
+      ],
+    },
     roofs: {
       heading: 'Older roofs in the west, newer tile in the east',
       paragraphs: [
-        'Mesa grew from west to east. Central and west Mesa have many homes from the 1950s to 1980s with shingle or flat roofs that are often on borrowed time.',
-        'Moving east, tile takes over. Communities from the 1980s and 1990s are now at the age when felt underlayment fails, while the newest areas mostly need storm repairs and inspections.',
+        'Mesa grew from west to east. Central and west Mesa have many homes from the 1950s to 1980s with shingle roofs, flat roofs, or a mix of both. On these homes, leaks often start where a flat section meets a sloped one, so we check that joint first.',
+        'Moving east, tile takes over. Tile sheds most of the rain, but the underlayment beneath it is what keeps the house dry. On a 1990s or early 2000s home that still has its first underlayment, the tiles can look perfect while the felt below is brittle and cracked.',
+        'That is why we look under the tiles before we quote. If only one valley or one slope has failed, you should not have to pay for the whole roof.',
       ],
     },
     neighborhoods: [
-      { name: 'Central & West Mesa', note: 'Homes from the 1950s to 1980s with shingle and flat roofs, many ready for replacement.' },
-      { name: 'Dobson Ranch', note: 'One of Mesa’s early planned communities, from the 1970s and 80s, with tile and shingle roofs on their second life.' },
-      { name: 'Las Sendas & Red Mountain', note: '1990s–2000s tile roofs in HOA communities, now due for underlayment checks.' },
-      { name: 'Eastmark', note: 'Newer homes where storm damage and builder-grade flashing are the usual issues.' },
+      { name: 'Central & West Mesa', note: 'Homes from the 1950s to 1980s with shingle and flat roofs. Old layers and worn decking edges are worth checking before any re-roof.' },
+      { name: 'Dobson Ranch', note: 'One of Mesa’s early planned communities, from the 1970s and 80s, with tile and shingle roofs. The association reviews exterior changes.' },
+      { name: 'Las Sendas & Red Mountain', note: '1990s–2000s tile roofs, now due for underlayment checks. Las Sendas has its own architectural review committee.' },
+      { name: 'Eastmark', note: 'Newer tile-roofed homes. Slipped tiles and flashing are the first things to check after a storm.' },
     ],
     local: [
-      'Re-roofing permits in Mesa go through the City of Mesa Development Services. We confirm what your job needs and handle it.',
-      'HOA communities such as Las Sendas, Dobson Ranch and Eastmark have their own architectural rules for roof color and material.',
+      'The City of Mesa says you can replace a roof with the same type of material or better, as long as the manufacturer’s instructions are followed.',
+      'If your home is historic, Mesa requires Planning approval first. The Planning Division is at 480-644-4726.',
+      'Mesa’s online guide does not spell out when a re-roof needs a construction permit, so we check your job with Permit Services (480-644-4273) before work starts.',
+      'In Las Sendas, exterior changes go to the Architectural Review Committee. In Dobson Ranch, association approval is separate from anything the city requires.',
     ],
-    top: ['tile-roof-underlayment-replacement', 'roof-replacement', 'roof-repair'],
+    sources: [
+      { label: 'City of Mesa residential construction FAQ', href: 'https://www.mesaaz.gov/Business-Development/Development-Services/Building-Permit-Plan-Review/Residential-Construction/Residential-Construction-FAQ' },
+      { label: 'Las Sendas: modify my home', href: 'https://www.mylassendas.org/modify-my-home/' },
+      { label: 'Dobson Ranch architectural guidelines', href: 'https://dobsonranchhoa.com/members/governing-documents/architectural-guidelines' },
+    ],
+    top: ['roof-repair', 'tile-roof-underlayment-replacement', 'roof-replacement'],
     faq: [
+      { q: 'How much does roof repair cost in Mesa?', a: 'It depends on the roof type, how far the water has spread and how easy the area is to reach. Replacing a few tiles or one pipe flashing costs far less than rebuilding a valley or a section of underlayment. We photograph the problem and give you a written price before any work starts.' },
+      { q: 'Can you repair a flat roof in Mesa without replacing it?', a: 'Often, yes. If the leak is in one area and the rest is dry, we can repair that spot and recoat it. If moisture has spread through the foam or decking, the wet sections have to come out first.' },
+      { q: 'Can you repair a tile roof and keep my tiles?', a: 'Usually, yes. Concrete and clay tiles often outlast the underlayment below them. We lift the tiles in the problem area, repair the underlayment and flashing, and set the same tiles back, replacing any that are broken.' },
       { q: 'How do I know if my Mesa tile roof needs new underlayment?', a: 'If your home was built in the 1980s to 2000s and the roof has never been re-laid, the underlayment is likely past its 15 to 20 year lifespan. Ceiling stains after monsoon rain, damp attic insulation and slipped tiles are common signs.' },
       { q: 'Should I repair or replace an old shingle roof in Mesa?', a: 'If the shingles are curling, losing granules or more than about 18 years old, repairs tend to fail. For a newer roof with one damaged area, a repair is usually enough. We tell you which after an inspection.' },
+      { q: 'Do I need a permit to replace my roof in Mesa?', a: 'Mesa’s residential FAQ says you can replace a roof with the same material type or better if you follow the manufacturer’s instructions, and that historic homes need Planning approval. It does not say when a construction permit applies, so confirm your job with Mesa Permit Services at 480-644-4273. We do that check for you before work starts.' },
+      { q: 'Do I need HOA approval for a new roof in Mesa?', a: 'In many communities, yes. Las Sendas asks owners to apply to its Architectural Review Committee for exterior changes, and Dobson Ranch has its own approval process. Ask your association before work starts, even if you are reusing the same tiles.' },
       { q: 'Do you install metal roofs in Mesa?', a: 'Yes. Standing seam and stone-coated steel roofs work well in Mesa heat and monsoon wind. If you are in an HOA, we check the rules first.' },
-      { q: 'Do you need my HOA’s approval before starting?', a: 'For a new color or material, usually yes. For an underlayment replacement that reuses the same tiles, approval is often simple or not needed. We check your community’s rules.' },
     ],
-    nearby: ['Gilbert', 'Tempe', 'Chandler'],
+    nearby: ['Gilbert', 'Tempe', 'Chandler', 'Queen Creek'],
   },
   {
     city: 'Gilbert',

@@ -46,10 +46,11 @@ const schema = [
 
 const featured = c.top.map((slug) => services.find((s) => s.slug === slug)!).filter(Boolean);
 const others = services.filter((s) => !c.top.includes(s.slug));
+const work = c.repairFirst ? 'Roof Repair & Replacement' : 'Roof Replacement & Repair';
 const nearby = c.nearby.map((n) => ({ city: n, href: cityHref(n) })).filter((n) => n.href);
 ---
 <Base
-  title={`Roof Replacement & Repair in ${c.city}, AZ | Desert Crown`}
+  title={`${work} in ${c.city}, AZ | Desert Crown`}
   description={c.metaDescription}
   schema={schema}
 >
@@ -73,7 +74,7 @@ const nearby = c.nearby.map((n) => ({ city: n, href: cityHref(n) })).filter((n) 
           <Icon name="pin" class="h-4 w-4 text-copper-light" />Serving {c.city} and nearby
         </p>
         <h1 class="mt-4 text-[clamp(40px,min(5vw,8vh),66px)] font-bold !text-white">
-          Roof Replacement &amp; Repair in <span class="text-copper-light">{c.city}, AZ</span>
+          {work} in <span class="text-copper-light">{c.city}, AZ</span>
         </h1>
         <p class="mt-5 max-w-[54ch] text-[clamp(17px,2.1vh,19.5px)] leading-relaxed text-white/85">{c.intro}</p>
         <dl class="mt-7 grid max-w-lg grid-cols-3 divide-x divide-white/20 overflow-hidden rounded-xl border border-white/20 bg-night-deep/40 backdrop-blur">
@@ -101,6 +102,38 @@ const nearby = c.nearby.map((n) => ({ city: n, href: cityHref(n) })).filter((n) 
       </div>
     </div>
   </section>
+
+  <!-- REPAIR BY ROOF TYPE (cities with a repair table) -->
+  {c.repair && (
+    <section class="border-b border-line bg-white py-20 sm:py-24">
+      <div class="container-x">
+        <div class="max-w-3xl">
+          <p class="eyebrow">Roof repair</p>
+          <h2 class="h-section mt-3">{c.repair.heading}</h2>
+          <p class="lede mt-5">{c.repair.intro}</p>
+        </div>
+        <div class="mt-10 overflow-x-auto rounded-2xl shadow-sm ring-1 ring-line">
+          <table class="w-full min-w-[820px] border-collapse text-left">
+            <thead class="bg-night">
+              <tr class="font-display text-[15px] font-semibold uppercase tracking-[0.12em] text-white/85">
+                {['Roof type', 'What you notice', 'Usual repair', 'When to replace'].map((h) => <th scope="col" class="px-6 py-4">{h}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {c.repair.rows.map((r) => (
+                <tr class="border-t border-line bg-white align-top">
+                  <th scope="row" class="px-6 py-5"><a href={r.href} class="font-display text-[22px] font-bold text-night underline decoration-copper-dark/40 underline-offset-4 hover:decoration-copper-dark">{r.roof}</a></th>
+                  <td class="px-6 py-5 text-[17px] text-ink">{r.signs}</td>
+                  <td class="px-6 py-5 text-[17px] text-ink">{r.fix}</td>
+                  <td class="px-6 py-5 text-[17px] text-ink">{r.replace}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  )}
 
   <!-- LOCAL ROOFS + NEIGHBORHOODS -->
   <section class="py-20 sm:py-24">
@@ -141,6 +174,11 @@ const nearby = c.nearby.map((n) => ({ city: n, href: cityHref(n) })).filter((n) 
             {t}
           </li>
         ))}
+        {c.sources && (
+          <li class="border-t border-white/15 pt-5 text-[14.5px] text-white/70">
+            Sources: {c.sources.map((x, i) => <>{i > 0 && ' · '}<a href={x.href} rel="noopener" class="underline underline-offset-2 hover:text-white">{x.label}</a></>)}
+          </li>
+        )}
       </ul>
     </div>
   </section>
