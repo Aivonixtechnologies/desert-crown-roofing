@@ -8,6 +8,8 @@ type Props = {
   defaultService?: string; // service slug to pre-select
   defaultLocation?: string; // city name to pre-select
   bare?: boolean; // no card or heading, for use inside the pop-up
+  offer?: string; // promo attached to the lead email, e.g. "15% OFF (code CROWN15)"
+  submitLabel?: string;
   onSent?: () => void;
 };
 
@@ -36,7 +38,7 @@ function track(event: string, data: Record<string, unknown>) {
 
 type Errors = { first?: string; phone?: string; email?: string; location?: string; service?: string; send?: string };
 
-export default function LeadForm({ idPrefix, heading = 'Get your free estimate', compact = false, defaultService, defaultLocation, bare = false, onSent }: Props) {
+export default function LeadForm({ idPrefix, heading = 'Get your free estimate', compact = false, defaultService, defaultLocation, bare = false, offer, submitLabel = 'Get My Free Estimate', onSent }: Props) {
   const preService = services.find((s) => s.slug === defaultService)?.title ?? '';
   const preLocation = defaultLocation && locations.includes(defaultLocation) ? defaultLocation : '';
   const [first, setFirst] = useState('');
@@ -93,7 +95,8 @@ export default function LeadForm({ idPrefix, heading = 'Get your free estimate',
             reply_to: email.trim() || site.email,
             location,
             service,
-            message: message.trim() || 'No message',
+            message: (offer ? `[Offer: ${offer}] ` : '') + (message.trim() || 'No message'),
+            offer: offer || 'None',
             page: window.location.origin + page,
             referrer: document.referrer || 'Direct visit',
             utm: utm || 'None',
@@ -102,7 +105,7 @@ export default function LeadForm({ idPrefix, heading = 'Get your free estimate',
         }),
       });
       if (!res.ok) throw new Error(String(res.status));
-      track('generate_lead', { form: idPrefix, service, location, page });
+      track('generate_lead', { form: idPrefix, service, location, page, ...(offer ? { offer } : {}) });
       markSent();
     } catch {
       setStatus('idle');
@@ -117,6 +120,7 @@ export default function LeadForm({ idPrefix, heading = 'Get your free estimate',
         <p className="mt-3 text-[16px] text-muted">
           Thanks{first.trim() ? `, ${first.trim()}` : ''}. A roofing specialist will call {phone} within one business hour to set up your free estimate.
         </p>
+        {offer && <p className="mt-3 rounded-md bg-sand px-3 py-2 text-[15px] font-medium text-night">Your {offer} is saved with this request.</p>}
         {!live && (
           <p className="mt-4 rounded-md bg-sand px-3 py-2 text-[13.5px] text-muted">
             Preview note: on the live site this request is emailed to the office instantly.
@@ -198,7 +202,7 @@ export default function LeadForm({ idPrefix, heading = 'Get your free estimate',
       )}
 
       <button type="submit" disabled={status === 'sending'} className={`flex w-full items-center justify-center gap-2 rounded-md bg-copper-dark px-6 font-display font-semibold tracking-[0.02em] text-white transition-colors hover:bg-[#8A4216] disabled:opacity-70 ${compact ? 'mt-4 py-3.5 text-[19px]' : 'mt-5 py-4 text-[20px]'}`}>
-        {status === 'sending' ? 'Sending…' : 'Get My Free Estimate'}
+        {status === 'sending' ? 'Sending…' : submitLabel}
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
       </button>
       <p className="mt-3 text-center text-[13.5px] text-muted">* Required. No spam, ever.</p>

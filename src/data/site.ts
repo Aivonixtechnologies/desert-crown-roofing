@@ -17,6 +17,8 @@ export const site = {
   // EmailJS lead delivery. These IDs are public by design. An empty serviceId puts the form in preview mode.
   emailjs: { serviceId: 'service_d7vxbel', templateId: 'template_dgtil1e', publicKey: 'OTSq5xOIu6K8X7gtJ' },
   googleTagId: 'GTM-T47KN2SL' as string, // Google tag (GA4); analytics loads only when set
+  // Home page pop-up offer. The pop-up stops showing by itself once `ends` has passed.
+  offer: { name: 'New Year Roof Deal', percent: 15, max: '$1,500', code: 'CROWN15', ends: '2027-01-31T23:59:59-07:00', endsLabel: 'Jan 31, 2027' },
 };
 
 export type Service = {

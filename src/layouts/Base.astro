@@ -11,6 +11,9 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MobileBar from '../components/MobileBar.astro';
 import LeadPopup from '../components/react/LeadPopup';
+import OfferPopup from '../components/react/OfferPopup';
+import { getImage } from 'astro:assets';
+import offerPhoto from '../assets/photos/az/roofer-installing-tile.jpg';
 import { site, areas } from '../data/site';
 
 interface Props {
@@ -23,6 +26,8 @@ interface Props {
 const { title, description, schema = [], noindex = false, image } = Astro.props;
 const ogImage = image ?? `${site.url}/og-default.jpg`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
+const isHome = Astro.url.pathname === '/';
+const offerImg = isHome ? await getImage({ src: offerPhoto, width: 760, format: 'webp', quality: 62 }) : null;
 
 const business = {
   '@context': 'https://schema.org',
@@ -98,6 +103,6 @@ const graph = [business, website, ...schema];
     </main>
     <Footer />
     <MobileBar />
-    {Astro.url.pathname !== '/free-estimate/' && <LeadPopup client:idle />}
+    {offerImg ? <OfferPopup client:idle image={offerImg.src} /> : Astro.url.pathname !== '/free-estimate/' && <LeadPopup client:idle />}
   </body>
 </html>
